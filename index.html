@@ -99,6 +99,19 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
  .hero{padding:28px 0 40px}.hero .w{gap:16px}.hero .w>div{display:contents}
  .hero h1{order:1;font-size:clamp(1.9rem,8.4vw,3rem)}.hero figure{order:2}.hero .lead{order:3;margin:0}.hero .btn{order:4}.hero .small{order:5;margin:0;text-align:center}
 }
+/* esteiras */
+.belt{overflow-x:auto;padding:10px 0 26px;margin-top:22px;scrollbar-width:none}
+.belt::-webkit-scrollbar{display:none}
+.belt.on{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.belt.on:active{cursor:grabbing}
+.belt .track,.belt ul{display:flex;width:max-content}
+.belt .track{will-change:transform}
+.belt ul{list-style:none;padding:0}
+.belt li{flex:none;margin-right:16px}
+.belt img{pointer-events:none}
+.belt .pg{width:clamp(230px,62vw,290px);border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(23,35,58,.12)}
+.belt .card.pic{width:clamp(270px,76vw,350px);box-shadow:0 8px 22px rgba(23,35,58,.08)}
+.belt + .w{text-align:center}
 </style>
 </head>
 <body>
@@ -160,6 +173,24 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
 </div></section>
 
 <section style="padding-top:0"><div class="w">
+ <h2>Veja como o guia é por dentro</h2>
+ <p class="lead">Estas são páginas reais do material, com figura, passo a passo e o que observar no paciente.</p>
+</div>
+<div class="belt" data-speed="38"><div class="track"><ul>
+  <li class="pg"><img src="img/paginas/p024.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 24 do guia: Ombro: abdução"></li>
+  <li class="pg"><img src="img/paginas/p001.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 1 do guia: Roteiro da anamnese"></li>
+  <li class="pg"><img src="img/paginas/p058.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 58 do guia: Ombro: testes do supraespinal"></li>
+  <li class="pg"><img src="img/paginas/p087.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 87 do guia: Ausculta: onde colocar o estetoscópio"></li>
+  <li class="pg"><img src="img/paginas/p012.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 12 do guia: Postura: vista anterior"></li>
+  <li class="pg"><img src="img/paginas/p030.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 30 do guia: Quadril: flexão e extensão"></li>
+  <li class="pg"><img src="img/paginas/p079.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 79 do guia: Reflexos patológicos"></li>
+  <li class="pg"><img src="img/paginas/p021.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 21 do guia: Como usar o goniômetro"></li>
+  <li class="pg"><img src="img/paginas/p048.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 48 do guia: Joelho: extensão e flexão"></li>
+  <li class="pg"><img src="img/paginas/p094.jpg" width="600" height="849" loading="lazy" draggable="false" alt="Página 94 do guia: Evolução em SOAP"></li>
+</ul></div></div>
+<div class="w"><a class="btn" href="#planos">Quero o guia a partir de R$ 10</a></div></section>
+
+<section style="padding-top:0"><div class="w">
  <h2>As 100 páginas seguem a ordem da avaliação</h2>
  <p class="lead">Toque em cada parte para ver o que ela traz.</p>
  <div class="mods">
@@ -176,13 +207,13 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
 
 <section style="padding-top:0"><div class="w">
  <h2>No plano Completo, você também leva</h2>
- <div class="grid g2">
-  <div class="card pic"><img src="img/fichas.jpg" width="1152" height="864" loading="lazy" alt="Fichas de avaliação em uma prancheta"><h3>Fichas de avaliação por região</h3><p>Modelos para imprimir e preencher: coluna, membro superior, membro inferior e neurológica.</p></div>
-  <div class="card pic"><img src="img/casos.jpg" width="1152" height="864" loading="lazy" alt="Material com 20 casos clínicos comentados"><h3>20 casos clínicos comentados</h3><p>Casos fictícios para você decidir o que perguntar e testar antes de ler o comentário.</p></div>
-  <div class="card pic"><img src="img/cartoes.jpg" width="1152" height="864" loading="lazy" alt="Cartões ilustrados de testes ortopédicos"><h3>40 cartões de testes ortopédicos</h3><p>Imagem de um lado, passo a passo do outro. Para revisar no ônibus ou antes da prova prática.</p></div>
-  <div class="card pic"><img src="img/evolucao.jpg" width="1152" height="864" loading="lazy" alt="Modelos de evolução em SOAP no notebook"><h3>30 modelos de evolução</h3><p>Exemplos editáveis em SOAP para adaptar ao que você realmente encontrou no paciente.</p></div>
- </div>
-</div></section>
+</div>
+<div class="belt" data-speed="-38"><div class="track"><ul>
+  <li class="card pic"><img draggable="false" src="img/fichas.jpg" width="1152" height="864" loading="lazy" alt="Fichas de avaliação em uma prancheta"><h3>Fichas de avaliação por região</h3><p>Modelos para imprimir e preencher: coluna, membro superior, membro inferior e neurológica.</p></li>
+  <li class="card pic"><img draggable="false" src="img/casos.jpg" width="1152" height="864" loading="lazy" alt="Material com 20 casos clínicos comentados"><h3>20 casos clínicos comentados</h3><p>Casos fictícios para você decidir o que perguntar e testar antes de ler o comentário.</p></li>
+  <li class="card pic"><img draggable="false" src="img/cartoes.jpg" width="1152" height="864" loading="lazy" alt="Cartões ilustrados de testes ortopédicos"><h3>40 cartões de testes ortopédicos</h3><p>Imagem de um lado, passo a passo do outro. Para revisar no ônibus ou antes da prova prática.</p></li>
+  <li class="card pic"><img draggable="false" src="img/evolucao.jpg" width="1152" height="864" loading="lazy" alt="Modelos de evolução em SOAP no notebook"><h3>30 modelos de evolução</h3><p>Exemplos editáveis em SOAP para adaptar ao que você realmente encontrou no paciente.</p></li>
+</ul></div></div></section>
 
 <section class="dark" id="planos"><div class="w">
  <h2>Escolha o seu guia</h2>
@@ -228,6 +259,36 @@ function draw(){
   $('msg').textContent=a<60?'Eixo do goniômetro no ombro, braço fixo alinhado ao tronco e braço móvel alinhado ao úmero.':a<=120?'Entre 60° e 120° fica o arco doloroso clássico. Pergunte ao paciente em que ponto a dor começa e termina.':a<180?'Observe se o tronco inclina para o lado: é uma compensação comum no fim do movimento.':'180° é a referência usual de amplitude completa. Compare sempre com o outro lado.';
 }
 $('ang').addEventListener('input',draw);draw();
+/* Esteiras: andam sozinhas, sem fim, e podem ser arrastadas. data-speed = pixels por segundo; negativo anda para a direita. */
+document.querySelectorAll('.belt').forEach(belt=>{
+  const track=belt.firstElementChild,base=track.firstElementChild,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const speed=auto?+belt.dataset.speed:0;
+  let W=0,x=0,last=0,raf=0,seen=false,drag=null,hover=false;
+  belt.classList.add('on');
+  function fit(){
+    const old=W;W=base.getBoundingClientRect().width;if(!W)return;
+    if(old)x=x/old*W;
+    const need=Math.ceil(belt.clientWidth/W)+1;
+    while(track.children.length<need){const c=base.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(i=>{i.alt='';if(seen)i.loading='eager'});track.append(c)}
+    put();
+  }
+  function put(){x=((x%W)+W)%W;track.style.transform=`translate3d(${-x}px,0,0)`}
+  function tick(t){
+    const dt=Math.min(t-last,60)/1000;last=t;
+    if(!drag&&!hover&&W){x+=speed*dt;put()}
+    raf=seen?requestAnimationFrame(tick):0;
+  }
+  new IntersectionObserver(([e])=>{
+    seen=e.isIntersecting;
+    if(seen){track.querySelectorAll('img').forEach(i=>i.loading='eager');if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+  },{rootMargin:'300px 0px'}).observe(belt);
+  belt.addEventListener('pointerdown',e=>{if(e.button)return;drag={id:e.pointerId,px:e.clientX};belt.setPointerCapture(e.pointerId)});
+  belt.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id){x-=e.clientX-drag.px;drag.px=e.clientX;put()}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>belt.addEventListener(n,()=>drag=null));
+  belt.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+  belt.addEventListener('pointerleave',()=>hover=false);
+  new ResizeObserver(fit).observe(belt);fit();
+});
 if(CONFIG.pixelId){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init',CONFIG.pixelId);fbq('track','PageView');
