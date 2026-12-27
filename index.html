@@ -118,18 +118,33 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
 .deps{padding:48px 0}
 .deps h2{text-align:center}
 .deps .lead{text-align:center;margin:0 auto 32px}
-.dep-track{display:flex;gap:20px;overflow-x:auto;padding:0 20px 20px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.dep-track::-webkit-scrollbar{display:none}
-.dep-card{flex:none;width:clamp(280px,78vw,340px);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-snap-align:start;box-shadow:0 6px 20px rgba(23,35,58,.09)}
-.dep-card img.dep-photo{width:100%;height:220px;object-fit:cover}
-.dep-body{padding:18px 20px 22px}
-.dep-stars{color:#fbbf24;font-size:1.1rem;letter-spacing:1px;margin-bottom:8px}
-.dep-body blockquote{font-size:.97rem;line-height:1.5;color:var(--soft);margin:0;font-style:italic}
-.dep-author{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.dep-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
-.dep-name{font-weight:700;font-size:.95rem;line-height:1.2}
-.dep-role{font-size:.82rem;color:var(--soft)}
-@media(min-width:820px){.dep-track{justify-content:center;flex-wrap:nowrap;padding:0 40px 20px}}
+.dep-card{flex:none;width:clamp(280px,72vw,320px);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(23,35,58,.09);margin-right:16px}
+.dep-card img.dep-photo{width:100%;height:200px;object-fit:cover}
+.dep-body{padding:16px 18px 20px}
+.dep-stars{color:#fbbf24;font-size:1rem;letter-spacing:1px;margin-bottom:6px}
+.dep-body blockquote{font-size:.92rem;line-height:1.45;color:var(--soft);margin:0;font-style:italic}
+.dep-author{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.dep-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.dep-name{font-weight:700;font-size:.9rem;line-height:1.2}
+.dep-role{font-size:.8rem;color:var(--soft)}
+/* para quem + entrega + CTA final */
+.target-grid{display:grid;gap:20px;margin-top:28px}
+.target-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+.target-card .icon{font-size:2.4rem;margin-bottom:12px}
+.target-card h3{margin-bottom:8px}
+.target-card p{color:var(--soft);font-size:.95rem}
+.steps{display:grid;gap:20px;margin-top:28px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 24px 72px;position:relative}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:24px;top:24px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:800 1.1rem/36px "Bricolage Grotesque",sans-serif;text-align:center}
+.step h3{margin-bottom:6px}
+.step p{color:var(--soft);font-size:.95rem}
+.final-cta{background:var(--ink);color:#fff;text-align:center;padding:56px 20px}
+.final-cta h2{color:#fff}
+.final-cta .lead{color:#c3cfe0;margin:0 auto 28px}
+.final-cta .checklist{list-style:none;padding:0;margin:28px auto 0;max-width:480px;text-align:left}
+.final-cta .checklist li{padding:8px 0;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.final-cta .checklist li::before{content:"✓ ";color:var(--sky);font-weight:700}
+@media(min-width:820px){.target-grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -229,63 +244,24 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
  <h2>DEPOIMENTOS REAIS</h2>
  <p class="lead">Veja o que estudantes e fisioterapeutas dizem. Relatos de quem já usa o guia no estágio, nos estudos e nas primeiras consultas.</p>
 </div>
-<div class="dep-track">
- <div class="dep-card">
-  <img class="dep-photo" src="img/depoimentos/dep1.jpg" width="600" height="400" loading="lazy" alt="Fisioterapeuta segurando o guia na clínica">
-  <div class="dep-body">
-   <div class="dep-stars">★★★★★</div>
-   <blockquote>"Esse guia salvou meu estágio. Consegui montar a avaliação completa do paciente no primeiro dia sem travar."</blockquote>
-   <div class="dep-author">
-    <img class="dep-avatar" src="img/depoimentos/dep1.jpg" width="42" height="42" alt="">
-    <div><div class="dep-name">Mariana</div><div class="dep-role">Estudante de Fisioterapia</div></div>
-   </div>
-  </div>
- </div>
- <div class="dep-card">
-  <img class="dep-photo" src="img/depoimentos/dep2.jpg" width="600" height="400" loading="lazy" alt="Mãos segurando o guia aberto na mesa">
-  <div class="dep-body">
-   <div class="dep-stars">★★★★★</div>
-   <blockquote>"Uso como consulta rápida antes de cada atendimento. Muito mais prático que ficar procurando em livro grande."</blockquote>
-   <div class="dep-author">
-    <img class="dep-avatar" src="img/depoimentos/dep2.jpg" width="42" height="42" alt="">
-    <div><div class="dep-name">Carolina</div><div class="dep-role">Fisioterapeuta</div></div>
-   </div>
-  </div>
- </div>
- <div class="dep-card">
-  <img class="dep-photo" src="img/depoimentos/dep3.jpg" width="600" height="400" loading="lazy" alt="Duas fisioterapeutas revisando o guia juntas">
-  <div class="dep-body">
-   <div class="dep-stars">★★★★★</div>
-   <blockquote>"Comprei para estudar para a prova prática e acabei usando no estágio todo. Os cartões de testes ortopédicos são muito bons."</blockquote>
-   <div class="dep-author">
-    <img class="dep-avatar" src="img/depoimentos/dep3.jpg" width="42" height="42" alt="">
-    <div><div class="dep-name">Fernanda</div><div class="dep-role">Estudante de Fisioterapia</div></div>
-   </div>
-  </div>
- </div>
- <div class="dep-card">
-  <img class="dep-photo" src="img/depoimentos/dep4.jpg" width="600" height="400" loading="lazy" alt="Fisioterapeuta com o guia no corredor da clínica">
-  <div class="dep-body">
-   <div class="dep-stars">★★★★★</div>
-   <blockquote>"Comecei a atender há pouco e esse guia me dá segurança. Tenho o passo a passo de cada teste na mão."</blockquote>
-   <div class="dep-author">
-    <img class="dep-avatar" src="img/depoimentos/dep4.jpg" width="42" height="42" alt="">
-    <div><div class="dep-name">Rafael</div><div class="dep-role">Fisioterapeuta</div></div>
-   </div>
-  </div>
- </div>
- <div class="dep-card">
-  <img class="dep-photo" src="img/depoimentos/dep5.jpg" width="600" height="400" loading="lazy" alt="Estudante com o guia na biblioteca">
-  <div class="dep-body">
-   <div class="dep-stars">★★★★★</div>
-   <blockquote>"Melhor material que já comprei para a faculdade. Direto ao ponto, sem enrolação. Super recomendo."</blockquote>
-   <div class="dep-author">
-    <img class="dep-avatar" src="img/depoimentos/dep5.jpg" width="42" height="42" alt="">
-    <div><div class="dep-name">Juliana</div><div class="dep-role">Estudante de Fisioterapia</div></div>
-   </div>
-  </div>
- </div>
-</div>
+<div class="belt" data-speed="30"><div class="track"><ul>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep1.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Selfie na clínica"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Esse guia salvou meu estágio. Consegui montar a avaliação completa do paciente no primeiro dia sem travar."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep1.jpg" width="38" height="38" alt=""><div><div class="dep-name">Mariana</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep2.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Guia aberto na mesa"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Uso como consulta rápida antes de cada atendimento. Muito mais prático que ficar procurando em livro grande."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep2.jpg" width="38" height="38" alt=""><div><div class="dep-name">Carolina</div><div class="dep-role">Fisioterapeuta</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep3.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Duas fisios revisando"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Comprei para a prova prática e acabei usando no estágio todo. Os cartões de testes ortopédicos são muito bons."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep3.jpg" width="38" height="38" alt=""><div><div class="dep-name">Fernanda</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep4.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Fisioterapeuta no corredor"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Comecei a atender há pouco e esse guia me dá segurança. Tenho o passo a passo de cada teste na mão."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep4.jpg" width="38" height="38" alt=""><div><div class="dep-name">Rafael</div><div class="dep-role">Fisioterapeuta</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep5.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Estudante na biblioteca"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Melhor material que já comprei para a faculdade. Direto ao ponto, sem enrolação. Super recomendo."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep5.jpg" width="38" height="38" alt=""><div><div class="dep-name">Juliana</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep6.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Estudante na universidade"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Cheguei no estágio e já sabia onde posicionar o goniômetro. Meu supervisor elogiou no primeiro dia."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep6.jpg" width="38" height="38" alt=""><div><div class="dep-name">Lucas</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep7.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Fisioterapeuta na clínica"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"O guia virou meu caderno de cabeceira. Sempre que tenho dúvida sobre um teste especial, consulto rápido."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep7.jpg" width="38" height="38" alt=""><div><div class="dep-name">Beatriz</div><div class="dep-role">Fisioterapeuta</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep8.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Guia com café e laptop"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Estudo com o guia aberto do lado do notebook. Rendo muito mais porque não fico perdida nos livros."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep8.jpg" width="38" height="38" alt=""><div><div class="dep-name">Amanda</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep9.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Selfie no hospital"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Minha colega viu o guia e quis comprar também. A parte de avaliação neurológica é a melhor que já vi."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep9.jpg" width="38" height="38" alt=""><div><div class="dep-name">Camila</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep10.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Estudante no hospital"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Com o guia eu parei de ter vergonha de fazer a avaliação. Agora sigo o roteiro e não esqueço nada."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep10.jpg" width="38" height="38" alt=""><div><div class="dep-name">Thiago</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep11.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Fisioterapeuta na mesa"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"As fichas de avaliação por região economizam meu tempo. Já imprimi e uso em todos os atendimentos."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep11.jpg" width="38" height="38" alt=""><div><div class="dep-name">Patrícia</div><div class="dep-role">Fisioterapeuta</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep12.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Revisando o guia"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Nunca achei um material tão organizado. Cada página é um tema, sem enrolação. Valeu cada centavo."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep12.jpg" width="38" height="38" alt=""><div><div class="dep-name">Larissa</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep13.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Estudo noturno"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Uso os 20 casos clínicos para treinar antes da prova. Consigo pensar no raciocínio antes de ver a resposta."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep13.jpg" width="38" height="38" alt=""><div><div class="dep-name">Renata</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep14.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Estudante com marcadores"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Os modelos de evolução em SOAP são perfeitos. Adapto para cada paciente em minutos."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep14.jpg" width="38" height="38" alt=""><div><div class="dep-name">Diego</div><div class="dep-role">Fisioterapeuta</div></div></div></div></li>
+ <li class="dep-card"><img class="dep-photo" src="img/depoimentos/dep15.jpg" width="600" height="400" loading="lazy" draggable="false" alt="Estudo de noite"><div class="dep-body"><div class="dep-stars">★★★★★</div><blockquote>"Comprei na véspera da prova prática e passei. Sério, o guia é muito didático. Recomendo de olhos fechados."</blockquote><div class="dep-author"><img class="dep-avatar" src="img/depoimentos/dep15.jpg" width="38" height="38" alt=""><div><div class="dep-name">Ana Clara</div><div class="dep-role">Estudante de Fisioterapia</div></div></div></div></li>
+</ul></div></div>
+<div class="w"><a class="btn" href="#planos">Quero o guia a partir de R$ 10</a></div>
 </section>
 
 <section style="padding-top:0"><div class="w">
@@ -297,6 +273,17 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
   <li class="card pic"><img draggable="false" src="img/cartoes.jpg?v=2" width="1152" height="864" loading="lazy" alt="Desenho da caixa de 40 cartões de testes ortopédicos"><h3>40 cartões de testes ortopédicos</h3><p>Imagem de um lado, passo a passo do outro. Para revisar no ônibus ou antes da prova prática.</p></li>
   <li class="card pic"><img draggable="false" src="img/evolucao.jpg?v=2" width="1152" height="864" loading="lazy" alt="Desenho de uma fisioterapeuta usando os modelos de evolução no notebook"><h3>30 modelos de evolução</h3><p>Exemplos editáveis em SOAP para adaptar ao que você realmente encontrou no paciente.</p></li>
 </ul></div></div></section>
+
+<section><div class="w">
+ <h2>Para quem foi feito este material?</h2>
+ <p class="lead">Um guia visual para quem está começando a atender e quer chegar à avaliação sabendo o que fazer.</p>
+ <div class="target-grid">
+  <div class="target-card"><div class="icon">🎓</div><h3>Para estudantes em estágio</h3><p>Revise a técnica de cada teste, as perguntas da anamnese e a goniometria antes de entrar na clínica-escola.</p></div>
+  <div class="target-card"><div class="icon">🩺</div><h3>Para fisioterapeutas recém-formados</h3><p>Tenha um apoio rápido para os primeiros atendimentos: o que avaliar, como testar e o que registrar.</p></div>
+  <div class="target-card"><div class="icon">📋</div><h3>Para quem quer praticidade</h3><p>Um tema por página, direto ao ponto, para consultar no celular entre um paciente e outro ou imprimir.</p></div>
+ </div>
+ <p style="margin-top:32px;text-align:center"><a class="btn" href="#planos">Quero o guia a partir de R$ 10</a></p>
+</div></section>
 
 <section class="dark" id="planos"><div class="w">
  <h2>Escolha o seu guia</h2>
@@ -326,6 +313,33 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
  </div>
  <p style="margin-top:32px"><a class="btn" href="#planos">Ver os planos</a></p>
 </div></section>
+
+<section><div class="w">
+ <h2>Como você recebe o material?</h2>
+ <p class="lead">O envio é 100% digital, seguro e automático.</p>
+ <div class="steps">
+  <div class="step"><h3>Aprovação imediata</h3><p>Assim que o pagamento for processado (PIX cai na hora, cartão leva poucos segundos), o sistema libera o acesso.</p></div>
+  <div class="step"><h3>Acesso por e-mail</h3><p>Você receberá um e-mail com as instruções e o link para baixar o guia em PDF e os materiais extras.</p></div>
+  <div class="step"><h3>Consulta ou impressão</h3><p>As páginas estão em formato A4 de alta resolução. Abra no celular ou computador, ou imprima as que mais usa.</p></div>
+ </div>
+</div></section>
+
+<div class="final-cta">
+ <div class="w">
+  <h2>Garanta seu acesso agora</h2>
+  <p class="lead">Chegue à avaliação sabendo o que perguntar, como testar e o que registrar no prontuário.</p>
+  <a class="btn" href="#planos" style="font-size:1.2rem;padding:18px 36px">Quero o Guia Agora</a>
+  <p style="margin-top:14px;font-size:.92rem;opacity:.7">Compra 100% segura · Seus dados estão protegidos</p>
+  <ul class="checklist">
+   <li>Guia Visual de Avaliação Fisioterapêutica — 100 páginas ilustradas</li>
+   <li>Fichas de avaliação por região (plano Completo)</li>
+   <li>20 casos clínicos comentados (plano Completo)</li>
+   <li>40 cartões de testes ortopédicos (plano Completo)</li>
+   <li>30 modelos editáveis de evolução (plano Completo)</li>
+   <li>Garantia incondicional de 7 dias</li>
+  </ul>
+ </div>
+</div>
 </main>
 <footer><div class="w small">
  <p>Guia Visual de Avaliação Fisioterapêutica. Material educativo para estudantes e profissionais de fisioterapia.</p>
