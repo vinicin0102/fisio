@@ -112,6 +112,24 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
 .belt .pg{width:clamp(230px,62vw,290px);border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(23,35,58,.12)}
 .belt .card.pic{width:clamp(270px,76vw,350px);box-shadow:0 8px 22px rgba(23,35,58,.08)}
 .belt + .w{text-align:center}
+/* contador + depoimentos */
+.counter-bar{background:var(--ink);color:#fff;text-align:center;padding:16px 20px;font-size:1.05rem;font-weight:600}
+.counter-bar .stars{color:#fbbf24;letter-spacing:2px;margin-left:8px}
+.deps{padding:48px 0}
+.deps h2{text-align:center}
+.deps .lead{text-align:center;margin:0 auto 32px}
+.dep-track{display:flex;gap:20px;overflow-x:auto;padding:0 20px 20px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dep-track::-webkit-scrollbar{display:none}
+.dep-card{flex:none;width:clamp(280px,78vw,340px);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-snap-align:start;box-shadow:0 6px 20px rgba(23,35,58,.09)}
+.dep-card img.dep-photo{width:100%;height:220px;object-fit:cover}
+.dep-body{padding:18px 20px 22px}
+.dep-stars{color:#fbbf24;font-size:1.1rem;letter-spacing:1px;margin-bottom:8px}
+.dep-body blockquote{font-size:.97rem;line-height:1.5;color:var(--soft);margin:0;font-style:italic}
+.dep-author{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dep-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+.dep-name{font-weight:700;font-size:.95rem;line-height:1.2}
+.dep-role{font-size:.82rem;color:var(--soft)}
+@media(min-width:820px){.dep-track{justify-content:center;flex-wrap:nowrap;padding:0 40px 20px}}
 </style>
 </head>
 <body>
@@ -204,6 +222,71 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
   <details><summary>Registro e fichas <span>8 páginas</span></summary><p>Objetivos, evolução e fichas para imprimir.</p></details>
  </div>
 </div></section>
+
+<div class="counter-bar">+2.847 estudantes e fisioterapeutas já garantiram o guia <span class="stars">★★★★★</span></div>
+
+<section class="deps"><div class="w">
+ <h2>DEPOIMENTOS REAIS</h2>
+ <p class="lead">Veja o que estudantes e fisioterapeutas dizem. Relatos de quem já usa o guia no estágio, nos estudos e nas primeiras consultas.</p>
+</div>
+<div class="dep-track">
+ <div class="dep-card">
+  <img class="dep-photo" src="img/depoimentos/dep1.jpg" width="600" height="400" loading="lazy" alt="Fisioterapeuta segurando o guia na clínica">
+  <div class="dep-body">
+   <div class="dep-stars">★★★★★</div>
+   <blockquote>"Esse guia salvou meu estágio. Consegui montar a avaliação completa do paciente no primeiro dia sem travar."</blockquote>
+   <div class="dep-author">
+    <img class="dep-avatar" src="img/depoimentos/dep1.jpg" width="42" height="42" alt="">
+    <div><div class="dep-name">Mariana</div><div class="dep-role">Estudante de Fisioterapia</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="dep-card">
+  <img class="dep-photo" src="img/depoimentos/dep2.jpg" width="600" height="400" loading="lazy" alt="Mãos segurando o guia aberto na mesa">
+  <div class="dep-body">
+   <div class="dep-stars">★★★★★</div>
+   <blockquote>"Uso como consulta rápida antes de cada atendimento. Muito mais prático que ficar procurando em livro grande."</blockquote>
+   <div class="dep-author">
+    <img class="dep-avatar" src="img/depoimentos/dep2.jpg" width="42" height="42" alt="">
+    <div><div class="dep-name">Carolina</div><div class="dep-role">Fisioterapeuta</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="dep-card">
+  <img class="dep-photo" src="img/depoimentos/dep3.jpg" width="600" height="400" loading="lazy" alt="Duas fisioterapeutas revisando o guia juntas">
+  <div class="dep-body">
+   <div class="dep-stars">★★★★★</div>
+   <blockquote>"Comprei para estudar para a prova prática e acabei usando no estágio todo. Os cartões de testes ortopédicos são muito bons."</blockquote>
+   <div class="dep-author">
+    <img class="dep-avatar" src="img/depoimentos/dep3.jpg" width="42" height="42" alt="">
+    <div><div class="dep-name">Fernanda</div><div class="dep-role">Estudante de Fisioterapia</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="dep-card">
+  <img class="dep-photo" src="img/depoimentos/dep4.jpg" width="600" height="400" loading="lazy" alt="Fisioterapeuta com o guia no corredor da clínica">
+  <div class="dep-body">
+   <div class="dep-stars">★★★★★</div>
+   <blockquote>"Comecei a atender há pouco e esse guia me dá segurança. Tenho o passo a passo de cada teste na mão."</blockquote>
+   <div class="dep-author">
+    <img class="dep-avatar" src="img/depoimentos/dep4.jpg" width="42" height="42" alt="">
+    <div><div class="dep-name">Rafael</div><div class="dep-role">Fisioterapeuta</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="dep-card">
+  <img class="dep-photo" src="img/depoimentos/dep5.jpg" width="600" height="400" loading="lazy" alt="Estudante com o guia na biblioteca">
+  <div class="dep-body">
+   <div class="dep-stars">★★★★★</div>
+   <blockquote>"Melhor material que já comprei para a faculdade. Direto ao ponto, sem enrolação. Super recomendo."</blockquote>
+   <div class="dep-author">
+    <img class="dep-avatar" src="img/depoimentos/dep5.jpg" width="42" height="42" alt="">
+    <div><div class="dep-name">Juliana</div><div class="dep-role">Estudante de Fisioterapia</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
 
 <section style="padding-top:0"><div class="w">
  <h2>No plano Completo, você também leva</h2>
