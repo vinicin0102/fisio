@@ -13,6 +13,7 @@
 const CONFIG = {
   checkoutBasico:   "https://pay.cakto.com.br/c8awrtn_1563987",   // link do checkout do plano de R$ 10
   checkoutCompleto: "https://pay.cakto.com.br/u5zwvqq_1564031",   // link do checkout do plano de R$ 27,90
+  checkoutPro:      "https://pay.cakto.com.br/sgjuyuf_1572539",   // link do checkout do plano Fisio Jet Pro de R$ 47,90
   pixelId:          "2744633079326243"    // ID do pixel da Meta
 };
 </script>
@@ -78,7 +79,8 @@ footer p+p{margin-top:10px}
  body{padding-bottom:0}.bar{display:none}section{padding:88px 0}
  .hero .w{grid-template-columns:.92fr 1.08fr}
  .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
- .plans{grid-template-columns:1.25fr .75fr}.split{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr 1fr}
+ .plans .price{font-size:2.6rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 img{display:block;width:100%;height:auto}
@@ -92,8 +94,20 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
 .split{display:grid;gap:28px;align-items:center}
 .card.pic{padding:0 0 24px;overflow:hidden}
 .card.pic h3,.card.pic p{padding:0 24px}.card.pic h3{margin-top:20px;font-size:1.35rem}
-.plan.best{overflow:hidden}
-.plan.best img{width:calc(100% + 56px);max-width:none;margin:-28px -28px 24px}
+.plan.best,.plan.pro{overflow:hidden}
+.plan.best img,.plan.pro img{width:calc(100% + 56px);max-width:none;margin:-28px -28px 24px}
+.plan.pro{border:3px solid #29b6f6;background:linear-gradient(#fff,#eef8fe)}
+.plan.pro .tag{background:#bfe6fa}
+.price s{display:block;font-size:1.25rem!important;line-height:1.3}
+.plan .more{display:block;text-align:center;margin-top:12px;color:var(--blue);font-weight:700;font-size:.95rem}
+.appgrid{display:grid;gap:24px}
+@media(min-width:820px){.appgrid{grid-template-columns:1fr 1fr;grid-template-areas:"t v" "l v";column-gap:48px}.appgrid .t{grid-area:t}.appgrid .l{grid-area:l}.appgrid .appv{grid-area:v;align-self:center}}
+.appv{max-width:340px;width:100%;margin:auto}
+.appv video{width:100%;height:auto;display:block;border-radius:24px;background:#0e1a3a;box-shadow:0 18px 44px rgba(23,35,58,.28)}
+.applist{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px}
+.applist li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.applist b{display:block}
+.applist span{color:var(--soft);font-size:.95rem}
 @media(min-width:820px){.facts .w{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:819px){
  .hero{padding:28px 0 40px}.hero .w{gap:16px}.hero .w>div{display:contents}
@@ -285,10 +299,33 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
  <p style="margin-top:32px;text-align:center"><a class="btn" href="#planos">Quero o guia a partir de R$ 10</a></p>
 </div></section>
 
+<section id="app"><div class="w appgrid">
+ <div class="t">
+  <span class="tag">Novo · Plano Pro</span>
+  <h2>Conheça o app <span class="tape p">Fisio Jet</span></h2>
+  <p class="lead">O guia mostra como avaliar. O app ajuda você a praticar e consultar no dia a dia, direto no celular.</p>
+ </div>
+ <figure class="appv"><video controls playsinline preload="metadata" poster="img/app-poster.jpg" width="720" height="1280"><source src="video/fisio-jet-pro.mp4" type="video/mp4"></video><figcaption>Telas ilustrativas do aplicativo.</figcaption></figure>
+ <div class="l">
+  <ul class="applist">
+   <li><b>🏋️ Biblioteca de exercícios</b><span>Cada exercício com o passo a passo.</span></li>
+   <li><b>🦴 Atlas anatômico interativo</b><span>Toque no músculo e veja origem, inserção e ação.</span></li>
+   <li><b>📋 Avaliação digital</b><span>Registre a ficha do paciente no celular.</span></li>
+   <li><b>🧮 Calculadoras</b><span>Escalas e fórmulas prontas para usar.</span></li>
+   <li><b>🩺 Simulador de casos clínicos</b><span>Treine o raciocínio antes do estágio.</span></li>
+   <li><b>🤖 Assistente de estudos com IA</b><span>Tire dúvidas sobre avaliação e anatomia.</span></li>
+  </ul>
+  <p style="margin-top:26px"><a class="btn" href="#planos">Ver o plano Pro</a></p>
+ </div>
+</div></section>
+
 <section class="dark" id="planos"><div class="w">
  <h2>Escolha o seu guia</h2>
  <p class="lead">Pagamento único, sem mensalidade. Imagens ilustrativas: todo o material é digital.</p>
  <div class="plans">
+  <div class="plan pro"><img src="img/pro.jpg" width="1152" height="864" loading="lazy" alt="Telas do aplicativo Fisio Jet no celular"><span class="tag">Premium · com app</span><h3>Fisio Jet Pro</h3><div class="price">R$ 47,90</div><p class="small">pagamento único</p>
+   <ul><li><b>Tudo do plano Completo</b></li><li>Acesso ao aplicativo Fisio Jet</li><li>Biblioteca de exercícios</li><li>Atlas anatômico interativo</li><li>Avaliação digital</li><li>Calculadoras</li><li>Simulador de casos clínicos</li><li>Assistente de estudos com IA</li><li>Garantia de 7 dias</li></ul>
+   <a class="btn" data-plan="pro" href="#planos">Quero o Pro</a><a class="more" href="#app">▶ Ver o app por dentro</a></div>
   <div class="plan best"><img src="img/pacote.jpg?v=2" width="1152" height="864" loading="lazy" alt="Desenho do pacote Completo com o guia, as fichas, os casos clínicos, os cartões e os modelos de evolução"><span class="tag">Guia + 4 materiais</span><h3>Completo</h3><div class="price"><s style="font-size:.65em;opacity:.55;font-weight:400">De R$ 97</s> R$ 27,90</div><p class="small">pagamento único</p>
    <ul><li>Guia Visual com 100 páginas</li><li>Fichas de avaliação por região</li><li>20 casos clínicos comentados</li><li>40 cartões de testes ortopédicos</li><li>30 modelos editáveis de evolução</li><li>Garantia de 7 dias</li></ul>
    <a class="btn" data-plan="completo" href="#planos">Quero o Completo</a></div>
@@ -308,7 +345,7 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
   <details><summary>Como recebo o material?</summary><p>Por e-mail, depois da confirmação do pagamento. Confira também a caixa de spam.</p></details>
   <details><summary>Estou no começo da faculdade. Serve para mim?</summary><p>Sim. Ele ajuda a acompanhar as aulas práticas, mas foi pensado principalmente para quem está perto do estágio ou começando a atender.</p></details>
   <details><summary>É um livro físico?</summary><p>Não. É um arquivo digital em PDF, que você pode imprimir.</p></details>
-  <details><summary>Qual a diferença entre os planos?</summary><p>Os dois trazem o guia de 100 páginas. O Completo inclui também as fichas, os casos clínicos, os cartões e os modelos de evolução.</p></details>
+  <details><summary>Qual a diferença entre os planos?</summary><p>Todos trazem o guia de 100 páginas. O Completo inclui também as fichas, os casos clínicos, os cartões e os modelos de evolução. O Fisio Jet Pro traz tudo do Completo e o acesso ao aplicativo Fisio Jet.</p></details>
   <details><summary>O guia substitui a supervisão?</summary><p>Não. É um material de apoio ao estudo e à consulta. Ele não substitui a formação, o supervisor nem o seu julgamento clínico.</p></details>
  </div>
  <p style="margin-top:32px"><a class="btn" href="#planos">Ver os planos</a></p>
@@ -336,6 +373,7 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
    <li>20 casos clínicos comentados (plano Completo)</li>
    <li>40 cartões de testes ortopédicos (plano Completo)</li>
    <li>30 modelos editáveis de evolução (plano Completo)</li>
+   <li>Aplicativo Fisio Jet (plano Pro)</li>
    <li>Garantia incondicional de 7 dias</li>
   </ul>
  </div>
@@ -391,7 +429,7 @@ if(CONFIG.pixelId){
   fbq('init',CONFIG.pixelId);fbq('track','PageView');
 }
 document.querySelectorAll('[data-plan]').forEach(b=>{
-  const full=b.dataset.plan==='completo',url=full?CONFIG.checkoutCompleto:CONFIG.checkoutBasico;
+  const url={completo:CONFIG.checkoutCompleto,basico:CONFIG.checkoutBasico,pro:CONFIG.checkoutPro}[b.dataset.plan];
   if(url){const u=new URL(url);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));b.href=u}
   b.addEventListener('click',e=>{
     if(!url){e.preventDefault();alert('As vendas abrem em breve.')}
