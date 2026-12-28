@@ -394,8 +394,8 @@ document.querySelectorAll('[data-plan]').forEach(b=>{
   const full=b.dataset.plan==='completo',url=full?CONFIG.checkoutCompleto:CONFIG.checkoutBasico;
   if(url){const u=new URL(url);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));b.href=u}
   b.addEventListener('click',e=>{
-    if(!url){e.preventDefault();alert('As vendas abrem em breve.');return}
-    if(window.fbq)fbq('track','InitiateCheckout',{value:full?27.9:10,currency:'BRL'});
+    if(!url){e.preventDefault();alert('As vendas abrem em breve.')}
+    /* InitiateCheckout é disparado pelo checkout da Cakto; disparar aqui também duplicava o evento. */
   });
 });
 </script>
