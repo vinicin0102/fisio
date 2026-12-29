@@ -160,10 +160,22 @@ figcaption{font-size:.88rem;color:var(--soft);margin-top:10px;text-align:center}
 .final-cta .checklist li{padding:8px 0;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.12)}
 .final-cta .checklist li::before{content:"✓ ";color:var(--sky);font-weight:700}
 @media(min-width:820px){.target-grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(3,1fr)}}
+/* faixa de prova social */
+.proof{background:var(--ink);color:#fff;padding:10px 0;text-align:center;font-size:.93rem;letter-spacing:.01em}
+.proof b{color:var(--sky);font-weight:800}
+.proof .stars{color:#fbbf24;letter-spacing:2px}
+/* toast de vendas */
+.toast{position:fixed;bottom:94px;left:16px;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 50px;box-shadow:0 8px 28px rgba(23,35,58,.18);max-width:340px;font-size:.88rem;line-height:1.35;transform:translateY(120px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s}
+.toast.show{transform:translateY(0);opacity:1}
+.toast .ico{position:absolute;left:14px;top:14px;width:28px;height:28px;background:var(--sky);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.toast strong{color:var(--blue)}
+.toast .ago{color:var(--soft);font-size:.8rem;margin-top:2px}
+@media(min-width:820px){.toast{bottom:28px;left:28px}}
 </style>
 </head>
 <body>
 <main>
+<div class="proof"><div class="w"><b>+2.847</b> estudantes e fisioterapeutas já garantiram o guia <span class="stars">★★★★★</span></div></div>
 <div class="hero"><div class="w">
  <div>
   <h1>Nunca mais dê <span class="tape">branco</span> na frente do paciente (e do <span class="tape p">supervisor</span>)</h1>
@@ -446,6 +458,33 @@ document.querySelectorAll('[data-plan]').forEach(b=>{
     /* InitiateCheckout é disparado pelo checkout da Cakto; disparar aqui também duplicava o evento. */
   });
 });
+</script>
+<div class="toast" id="toast" aria-live="polite"><span class="ico">🛒</span><div id="toast-body"></div><div class="ago" id="toast-ago"></div></div>
+<script>
+(function(){
+ var nomes=["Ana","Bruna","Camila","Daniela","Fernanda","Gabriela","Isabela","Juliana","Larissa","Letícia","Luciana","Mariana","Natália","Patrícia","Rafaela","Renata","Sabrina","Tatiana","Vanessa","Amanda","Beatriz","Carla","Débora","Elaine","Flávia","Helena","Jéssica","Karen","Luana","Mônica","Priscila","Raquel","Simone","Thais","Viviane","Aline","Bianca","Cíntia","Diana","Eduarda","Giovana","Ingrid","Joana","Laura","Michele","Paula","Roberta","Stephany","Tamires","Vitória"];
+ var bumps=["Fichas de avaliação","Casos clínicos","Cartões de testes","Modelos de evolução"];
+ var msgs=[
+  {w:1,fn:function(n){return '<strong>'+n+'</strong> levou o <strong>plano Completo</strong>'}},
+  {w:1,fn:function(n){return '<strong>'+n+'</strong> levou o <strong>plano Completo</strong> + '+bumps[Math.floor(Math.random()*bumps.length)]}},
+  {w:1,fn:function(n){return '<strong>'+n+'</strong> garantiu o <strong>plano Básico</strong>'}},
+  {w:.4,fn:function(n){return '<strong>'+n+'</strong> levou o <strong>plano Completo</strong> + 2 materiais extras'}}
+ ];
+ var tempos=["agora mesmo","há 2 minutos","há 5 minutos","há 8 minutos","há 12 minutos","há 15 minutos","há 23 minutos"];
+ var el=document.getElementById('toast'),bd=document.getElementById('toast-body'),ag=document.getElementById('toast-ago');
+ var pool=[],used={};
+ function pick(a){return a[Math.floor(Math.random()*a.length)]}
+ function nome(){if(pool.length===0){pool=nomes.slice();for(var k=pool.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=pool[k];pool[k]=pool[j];pool[j]=t}}var n;do{n=pool.pop()}while(used[n]&&pool.length>0);used[n]=1;if(Object.keys(used).length>12)used={};return n}
+ function wmsg(){var r=Math.random(),s=0;for(var i=0;i<msgs.length;i++){s+=msgs[i].w/3.4;if(r<s)return msgs[i]}return msgs[0]}
+ function show(){
+  var n=nome(),m=wmsg(),t=pick(tempos);
+  bd.innerHTML=m.fn(n);ag.textContent=t;
+  el.classList.add('show');
+  setTimeout(function(){el.classList.remove('show')},4800);
+ }
+ setTimeout(show,6000);
+ setInterval(function(){show()},12000+Math.random()*6000);
+})();
 </script>
 </body>
 </html>
