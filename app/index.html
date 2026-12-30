@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5c4d">
+<meta name="robots" content="noindex,nofollow">
+<title>Fisio Premium</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fisio Premium">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17233a;--soft:#5a6a80;--bg:#f2f7f5;--card:#fff;--green:#0f5c4d;--mint:#1c8c73;--leaf:#e3f4ee;--sun:#ffc83d;--line:#d9e6e1;--red:#c94040}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 Figtree,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:1.75rem}h2{font-size:1.3rem}h3{font-size:1.06rem}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.muted{color:var(--soft)}
+.small{font-size:.88rem}
+.app{max-width:520px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:10px;font-weight:800}
+.top img{width:30px;height:30px;border-radius:9px}
+.top .t{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem}
+.top .pill{margin-left:auto;font-size:.75rem;font-weight:700;background:var(--leaf);color:var(--green);padding:3px 10px;border-radius:20px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabs .in{display:grid;grid-template-columns:repeat(5,1fr);max-width:520px;margin:auto}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;font-size:.7rem;font-weight:700;color:#7b8899}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--green)}
+nav.tabs button.on svg{stroke-width:2.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.card h2{margin-bottom:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--green);color:#fff;font-weight:800;font-size:1.04rem;padding:15px 18px;border-radius:14px;text-decoration:none;text-align:center}
+.btn.sun{background:var(--sun);color:#0b3b33;box-shadow:0 5px 0 #d9a21c;margin-bottom:5px}
+.btn.ghost{background:var(--leaf);color:var(--green)}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{width:auto;display:inline-flex;padding:9px 14px;font-size:.9rem;border-radius:11px}
+.btn.red{background:#fdeaea;color:var(--red)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;align-items:center}
+.stack>*+*{margin-top:10px}
+.hello{margin:6px 0 14px}
+.hello p{font-size:.95rem}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.week div{background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;padding:7px 0 6px;font-size:.72rem;font-weight:700;color:var(--soft)}
+.week b{display:block;font-size:1rem;color:var(--ink)}
+.week i{display:block;height:6px;width:6px;border-radius:50%;margin:3px auto 0;background:transparent}
+.week .pl i{background:#b6d7cc}
+.week .ok{background:var(--green);border-color:var(--green);color:#cfe9df}
+.week .ok b{color:#fff}.week .ok i{background:var(--sun)}
+.week .td{outline:2.5px solid var(--sun);outline-offset:-2.5px}
+.rc{border:2px solid var(--mint)}
+.badge{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--green);background:var(--leaf);padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.badge.y{background:#fff3cf;color:#8a6100}
+.items{list-style:none;margin:14px 0 16px}
+.items li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.items li:first-child{border-top:0}
+.thumb{width:64px;height:48px;flex:none;border-radius:10px;background:var(--leaf);overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.items b{display:block;font-size:.98rem;line-height:1.25}
+.items span{font-size:.85rem;color:var(--soft)}
+.done{background:var(--green);color:#fff;border-color:var(--green)}
+.done .muted{color:#cfe9df}
+.pain{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:12px}
+.pain button{aspect-ratio:1/1.15;border-radius:9px;font-weight:800;font-size:.95rem;color:#fff;background:var(--c)}
+.pain button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.painlab{display:flex;justify-content:space-between;font-size:.75rem;color:var(--soft);margin-top:6px}
+.note{font-size:.83rem;color:var(--soft);text-align:center;margin:18px 6px 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 -16px 6px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:8px 14px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.wrapchips{display:flex;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.ex .fig{background:var(--leaf);aspect-ratio:300/200}
+.ex .fig svg{width:100%;height:100%;display:block}
+.ex div.tx{padding:10px 12px 12px}
+.ex b{display:block;font-size:.95rem;line-height:1.2}
+.ex span{font-size:.8rem;color:var(--soft)}
+.ex .in{font-size:.72rem;font-weight:800;color:var(--green);margin-top:4px;display:block}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.sheet .in{max-width:520px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.sheet .bar{display:flex;align-items:center;gap:10px;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+.x{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:1.3rem;line-height:1;display:grid;place-items:center;flex:none}
+.bigfig{background:var(--leaf);border-radius:22px;overflow:hidden;aspect-ratio:300/215}
+.bigfig svg{width:100%;height:100%;display:block}
+.cap{font-size:.78rem;color:var(--soft);text-align:center;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.tags span{font-size:.78rem;font-weight:700;background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:20px}
+.dose{display:flex;gap:10px;margin:14px 0}
+.dose div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.dose b{display:block;font-size:1.3rem;font-family:"Bricolage Grotesque",sans-serif}
+.dose span{font-size:.78rem;color:var(--soft)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:10px 0 14px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:.9rem;display:grid;place-items:center}
+.care{background:#fff7df;border:1px solid #f4e2a8;border-radius:16px;padding:12px 14px;font-size:.93rem;margin-bottom:16px}
+.player{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto}
+.player .in{max-width:520px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column}
+.prog{flex:1;height:8px;border-radius:8px;background:#dbe8e3;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--mint);border-radius:8px;transition:width .3s}
+.pl-h{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;gap:10px}
+.setinfo{font-weight:800;color:var(--green);font-size:1.05rem}
+.dots{display:flex;gap:6px;margin:8px 0 14px}
+.dots i{width:28px;height:7px;border-radius:5px;background:#dbe8e3}
+.dots i.on{background:var(--mint)}
+.count{font:800 4.6rem/1 "Bricolage Grotesque",sans-serif;text-align:center;color:var(--green);margin:6px 0}
+.restbox{background:var(--green);color:#fff;border-radius:22px;padding:22px;text-align:center;margin:10px 0 14px}
+.restbox .count{color:var(--sun)}
+.restbox p{color:#cfe9df}
+.pl-act{margin-top:auto;padding:14px 0 calc(6px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18px)}
+.player .bigfig{max-height:38vh;width:100%}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+summary{font-weight:800;cursor:pointer}
+details ol.steps{margin-bottom:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px}
+.tile b{display:block;font:800 1.5rem/1.1 "Bricolage Grotesque",sans-serif}
+.tile span{font-size:.76rem;color:var(--soft);line-height:1.25;display:block;margin-top:3px}
+.chart svg{width:100%;height:auto;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.cal .h{font-size:.72rem;font-weight:800;color:var(--soft);text-align:center;padding-bottom:2px}
+.cal .d{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;position:relative}
+.cal .d small{font-size:.62rem;font-weight:800;line-height:1;margin-top:1px}
+.cal .ok{background:var(--green);color:#fff}
+.cal .pl{border:1.5px dashed #9cc9ba}
+.cal .td{outline:2.5px solid var(--sun);outline-offset:-1px}
+.cal .mi{color:#c2cbd4}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.calnav{display:flex;align-items:center;justify-content:space-between}
+.calnav button{width:36px;height:36px;border-radius:50%;background:var(--leaf);font-weight:800;color:var(--green)}
+.hist{list-style:none}
+.hist li{padding:9px 0;border-top:1px solid var(--line);font-size:.92rem;display:flex;gap:10px}
+.hist li:first-child{border-top:0}
+.hist .pv{flex:none;width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;display:grid;place-items:center}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:.96rem;white-space:pre-line}
+.msg.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.u{background:var(--green);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg.w{background:#fff1f0;border-color:#f3c5c0}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9fb3aa;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.ask{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 16px 10px;z-index:9}
+.ask form{max-width:488px;margin:auto;display:flex;gap:8px}
+.ask input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;min-width:0}
+.ask button{background:var(--green);color:#fff;border-radius:14px;padding:0 16px;font-weight:800}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.sugs button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:7px 12px;font-size:.86rem;font-weight:700;text-align:left}
+.field{display:block;margin:12px 0}
+.field>span{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field input[type=text],.field input[type=time],.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-weight:800;font-size:.85rem}
+.days button.on{background:var(--green);border-color:var(--green);color:#fff}
+.set{list-style:none}
+.set li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.set li:first-child{border-top:0}
+.set .nm{flex:1 1 100%;min-width:0}
+.set .rm{margin-left:auto}
+.set .nm b{display:block;font-size:.94rem;line-height:1.2}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.step button{width:30px;height:32px;font-weight:800;color:var(--green);font-size:1.1rem}
+.step output{min-width:34px;text-align:center;font-weight:800;font-size:.85rem}
+.step+.step{margin-left:4px}
+.rm{color:var(--red);font-weight:800;font-size:1.2rem;width:30px;height:32px}
+.ck{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ck input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.ck .nm{flex:1}
+.ck .nm b{display:block;font-size:.94rem;line-height:1.2}
+.sticky{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(4px + env(safe-area-inset-bottom))}
+.ob{position:fixed;inset:0;z-index:50;background:linear-gradient(#dff1ea,var(--bg) 60%);overflow-y:auto}
+.ob .in{max-width:520px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column}
+.ob .logo{width:76px;height:76px;border-radius:22px;box-shadow:0 10px 26px rgba(15,60,50,.25)}
+.ob h1{font-size:2rem;margin:18px 0 8px}
+.ob .reg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.ob .reg button{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 12px;text-align:left;font-weight:800}
+.ob .reg button i{display:block;font-style:normal;font-size:1.7rem;margin-bottom:4px}
+.ob .reg button.on{border-color:var(--green);background:#e9f7f2;box-shadow:inset 0 0 0 1px var(--green)}
+.ob .foot{margin-top:auto;padding-top:18px}
+.obdots{display:flex;gap:6px;margin-bottom:6px}
+.obdots i{width:22px;height:6px;border-radius:4px;background:#cfe3dc}.obdots i.on{background:var(--green)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;font-size:.92rem;z-index:60;max-width:90vw;text-align:center;animation:up .2s}
+.inst{display:flex;gap:12px;align-items:center;background:#fff3cf;border:1px solid #f1dc98;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:.9rem}
+.inst b{display:block}
+.inst button{margin-left:auto}
+.end{text-align:center;padding-top:20px}
+.end .big{font-size:3.6rem}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs" id="tabs" hidden><div class="in"></div></nav>
+<div id="layer"></div>
+
+<script>
+/* ============ utilidades ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const pkey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const DOW=['D','S','T','Q','Q','S','S'];
+const DOW3=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DOWL=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const painColor=v=>`hsl(${140-v*13.5} 58% ${v>=4&&v<=6?40:43}%)`;
+const norm=s=>' '+String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+
+/* ============ dados salvos no aparelho ============ */
+const KEY='fisioPremium.v1';
+function def(){return{on:false,name:'',regions:[],days:[1,2,3,4,5],time:'19:00',routine:null,log:{},chat:[],pro:'',hideInst:false}}
+let S=(()=>{try{return Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return def()}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ============ regiões e exercícios ============ */
+const REG={ombro:{n:'Ombro',i:'💪'},coluna:{n:'Coluna lombar',i:'🧍'},cervical:{n:'Pescoço',i:'🙆'},quadril:{n:'Quadril',i:'🍑'},joelho:{n:'Joelho',i:'🦵'},tornozelo:{n:'Tornozelo',i:'🦶'}};
+const M=(a,o)=>Object.assign({},a,o);
+const ST=(x=150,y=110,o={})=>M({h:[x,y],t:-90,la:[93,91],ra:[88,88],ll:{t:[x-4,204],b:-1},rl:{t:[x+4,204],b:-1}},o);
+const FR=(o={})=>M({h:[150,110],t:-90,la:[100,96],ra:[80,84],ll:{t:[136,204],b:1,f:180},rl:{t:[164,204],b:-1,f:0}},o);
+const LY=(o={})=>M({h:[150,198],t:180,hd:180,ho:[0,-2],la:[3,0],ra:[6,2],ll:{t:[212,202],b:-1,f:0},rl:{t:[220,202],b:-1,f:0}},o);
+const QD=(x=95,o={})=>M({h:[x,154],t:-15,la:{t:[x+63,203],b:1},ra:{t:[x+70,203],b:1},ll:[90,180,180],rl:[88,178,180]},o);
+const SC=(o={})=>M({h:[130,156],t:-90,la:{t:[162,150],b:1},ra:{t:[170,150],b:1},ll:[-2,90,0],rl:[2,88,0]},o);
+const CF=(o={})=>M({h:[162,110],t:-75,la:{t:[207,113],b:1},ra:{t:[213,113],b:1},ll:{t:[158,204],b:-1},rl:{t:[166,204],b:-1}},o);
+const anim=(v,p,A,B,d)=>({v,p,A,B:M(A,B),d});
+
+const EX=[
+{id:'pendulo',r:['ombro'],n:'Pêndulo de ombro',d:{s:2,h:30},side:1,
+ steps:['Apoie a mão do lado bom numa mesa e incline o tronco para a frente.','Deixe o braço que dói solto e pendurado, bem relaxado.','Balance o corpo devagar para o braço ir e voltar, ou fazer pequenos círculos.','Quem mexe é o corpo: o ombro fica solto.'],
+ care:'Movimentos pequenos e sem força. Se a dor aumentar, diminua o tamanho do balanço.',
+ a:anim('side',['table'],{h:[120,110],t:-25,hd:-15,ll:{t:[110,204],b:-1},rl:{t:[128,204],b:-1},la:{t:[232,122],b:1},ra:[68,72]},{ra:[112,108]},2600)},
+{id:'elev_frontal',r:['ombro'],n:'Elevação frontal dos braços',d:{s:3,r:10},
+ steps:['Fique em pé, com os braços ao lado do corpo e os polegares para cima.','Eleve os braços esticados à frente, até onde for confortável.','Desça devagar, contando até 3.','Mantenha os ombros longe das orelhas.'],
+ care:'Suba só até onde não doer: com o tempo a amplitude aumenta. Pode começar com um braço de cada vez.',
+ a:anim('side',[],ST(150,110,{la:[80,82],ra:[84,86]}),{la:[-74,-76],ra:[-70,-72]},4000)},
+{id:'abd_ombro',r:['ombro'],n:'Abertura lateral dos braços',d:{s:3,r:10},
+ steps:['Fique em pé, com os braços ao lado do corpo.','Abra os braços esticados para os lados, até a altura dos ombros.','Segure 1 segundo lá em cima.','Desça devagar.'],
+ care:'Não passe da altura dos ombros se sentir pinçar ou estalar com dor.',
+ a:anim('front',[],FR(),{la:[182,182],ra:[-2,-2]},4000)},
+{id:'remada',r:['ombro'],n:'Remada com faixa elástica',d:{s:3,r:12},
+ steps:['Prenda a faixa numa maçaneta ou poste, na altura do peito.','Segure as pontas com os braços esticados à frente.','Puxe os cotovelos para trás, juntando as escápulas.','Volte devagar, sem deixar a faixa puxar você.'],
+ care:'Sem faixa? Faça o mesmo movimento sem resistência, apertando as escápulas. O tronco fica parado.',
+ a:anim('side',['wall:290','band'],ST(150,110,{la:[42,8],ra:[38,4]}),{la:[116,-2],ra:[112,-6]},3400)},
+
+{id:'gato',r:['coluna'],n:'Gato e camelo',d:{s:2,r:10},
+ steps:['Fique de quatro apoios: mãos abaixo dos ombros e joelhos abaixo do quadril.','Solte o ar e arredonde as costas para cima, olhando para o umbigo.','Puxe o ar e afunde as costas devagar, olhando para a frente.','Alterne de forma lenta e contínua.'],
+ care:'Vá só até o seu limite, sem forçar o fim do movimento. Use uma toalha dobrada sob os joelhos.',
+ a:anim('side',['mat'],QD(95,{cv:16,hd:50}),{cv:-10,hd:-35},4400)},
+{id:'ponte',r:['coluna','quadril'],n:'Ponte de glúteos',d:{s:3,r:12},
+ steps:['Deite de barriga para cima, com os joelhos dobrados e os pés no chão.','Contraia o abdômen e os glúteos.','Eleve o quadril até alinhar joelhos, quadril e ombros.','Segure 2 segundos e desça devagar.'],
+ care:'Não arqueie a lombar lá em cima. Se der câimbra atrás da coxa, aproxime os pés do quadril.',
+ a:anim('side',['mat'],LY({h:[140,198],ll:{t:[206,202],b:-1,f:0},rl:{t:[214,202],b:-1,f:0}}),{h:[146,166],t:156},4000)},
+{id:'joelhos_peito',r:['coluna'],n:'Joelhos ao peito',d:{s:3,h:20},
+ steps:['Deite de barriga para cima, com os joelhos dobrados.','Traga os joelhos em direção ao peito, segurando atrás das coxas.','Fique na posição, respirando devagar.','Solte uma perna de cada vez para voltar.'],
+ care:'Deve ser um alongamento confortável na lombar. Se doer, traga um joelho de cada vez.',
+ a:anim('side',['mat'],LY(),{ll:[-118,0,-80],rl:[-124,4,-76],la:{t:[124,152],b:-1},ra:{t:[128,150],b:-1}},4400)},
+{id:'perdigueiro',r:['coluna'],n:'Perdigueiro',d:{s:3,r:8},side:1,
+ steps:['Fique de quatro apoios, com as costas retas.','Estique um braço à frente e a perna do lado oposto para trás.','Segure 3 segundos sem girar o quadril.','Volte e troque os lados.'],
+ care:'Imagine um copo d’água nas costas: ele não pode cair. Se estiver difícil, estique só a perna.',
+ a:anim('side',['mat'],QD(112,{hd:-10}),{ra:[-12,-12],ll:[182,182]},4400)},
+
+{id:'retracao',r:['cervical'],n:'Queixo para trás',d:{s:3,r:10},
+ steps:['Sente com a coluna reta e olhe para a frente.','Leve o queixo para trás, como se fizesse um “queixo duplo”.','Segure 3 segundos.','Solte devagar.'],
+ care:'A cabeça vai para trás na horizontal, sem olhar para baixo nem para cima.',
+ a:anim('side',['chair'],SC({ho:[5,0]}),{ho:[-7,0]},3000)},
+{id:'flex_cerv',r:['cervical'],n:'Sim com a cabeça (flexão e extensão)',d:{s:2,r:10},
+ steps:['Sente com a coluna reta e os ombros relaxados.','Leve o queixo em direção ao peito, devagar.','Volte e olhe para cima com calma, sem jogar a cabeça.','Respire normalmente.'],
+ care:'Movimento lento e sem dor. Se sentir tontura, pare e respire.',
+ a:anim('side',['chair'],SC({hd:-45}),{hd:-122},4400)},
+{id:'incl_cerv',r:['cervical'],n:'Alongamento lateral do pescoço',d:{s:2,h:20},side:1,
+ steps:['Fique em pé ou sentado, com os ombros relaxados.','Incline a cabeça, levando a orelha em direção ao ombro.','Fique na posição, respirando devagar.','Volte ao centro e troque o lado.'],
+ care:'O ombro do outro lado fica para baixo. Não puxe a cabeça com a mão.',
+ a:anim('front',[],FR({la:[96,94],ra:[84,86]}),{hd:-120},4400)},
+{id:'encolher',r:['cervical','ombro'],n:'Encolher e soltar os ombros',d:{s:3,r:12},
+ steps:['Fique em pé, com os braços soltos.','Suba os ombros em direção às orelhas.','Segure 2 segundos.','Solte os ombros para baixo, relaxando.'],
+ care:'Ótimo para quem passa muito tempo no computador ou no celular.',
+ a:anim('front',[],FR({la:[96,94],ra:[84,86]}),{sh:10},2400)},
+
+{id:'abd_deitado',r:['quadril'],n:'Abdução deitado de lado',d:{s:3,r:12},side:1,
+ steps:['Deite de lado, com a perna de baixo um pouco dobrada.','Deixe a perna de cima esticada, alinhada com o tronco.','Eleve a perna de cima cerca de um palmo, sem girar o quadril.','Desça devagar.'],
+ care:'A ponta do pé aponta para a frente, não para cima. Não deixe o quadril rolar para trás.',
+ a:anim('side',['mat'],LY({hd:184,ho:[0,-5],la:[182,182],ra:{t:[118,200],b:-1},ll:[6,-8,-8],rl:[-1,-1,-1]}),{rl:[-30,-30,-30]},3400)},
+{id:'ext_quadril',r:['quadril'],n:'Extensão do quadril em pé',d:{s:3,r:12},side:1,
+ steps:['Fique em pé, com as mãos no encosto de uma cadeira.','Leve uma perna esticada para trás.','Contraia o glúteo e segure 1 segundo.','Volte devagar. Troque a perna depois da série.'],
+ care:'O tronco fica reto: não incline para a frente para levar a perna mais longe.',
+ a:anim('side',['chairf'],CF(),{rl:[120,116]},3600)},
+{id:'sentar',r:['quadril','joelho'],n:'Sentar e levantar da cadeira',d:{s:3,r:10},
+ steps:['Sente na ponta de uma cadeira firme, com os pés apoiados no chão.','Incline o tronco à frente e levante usando as pernas.','Fique em pé, com o corpo reto.','Sente devagar, controlando a descida.'],
+ care:'Se estiver difícil, apoie as mãos nos joelhos ou use uma cadeira mais alta. Os joelhos apontam na direção dos pés.',
+ a:anim('side',['chair:-50'],{h:[140,110],t:-88,la:[8,8],ra:[4,4],ll:{t:[150,204],b:-1},rl:{t:[156,204],b:-1}},{h:[104,156],t:-52,la:[-6,-6],ra:[-9,-9]},4400)},
+{id:'abd_pe',r:['quadril'],n:'Abdução do quadril em pé',d:{s:3,r:12},side:1,
+ steps:['Fique em pé, com as mãos na cintura ou numa cadeira.','Leve a perna esticada para o lado.','Volte devagar.','Troque a perna depois da série.'],
+ care:'O tronco não inclina para o lado. Precisa de equilíbrio? Segure numa cadeira.',
+ a:anim('front',[],FR({la:{t:[136,108],b:1},ra:{t:[164,108],b:-1},rl:[88,88,0]}),{rl:[62,62,-20]},3400)},
+
+{id:'elev_perna',r:['joelho'],n:'Elevação da perna esticada',d:{s:3,r:10},side:1,
+ steps:['Deite de barriga para cima, com uma perna dobrada e a outra esticada.','Contraia a coxa da perna esticada e puxe a ponta do pé para você.','Eleve a perna esticada até a altura do outro joelho.','Desça devagar.'],
+ care:'O joelho da perna que sobe fica bem esticado. Se a lombar arquear, contraia o abdômen.',
+ a:anim('side',['mat'],LY({rl:[0,0,-88]}),{rl:[-40,-40,-128]},4000)},
+{id:'ext_joelho',r:['joelho'],n:'Extensão do joelho sentado',d:{s:3,r:12},side:1,
+ steps:['Sente numa cadeira, com as costas apoiadas.','Estique um joelho até a perna ficar reta.','Segure 2 segundos contraindo a coxa.','Desça devagar.'],
+ care:'Para progredir, use uma caneleira leve. Pare se sentir dor dentro do joelho.',
+ a:anim('side',['chair'],SC(),{rl:[0,2,-88]},3600)},
+{id:'mini_agach',r:['joelho'],n:'Mini-agachamento na parede',d:{s:3,r:10},
+ steps:['Encoste as costas na parede, com os pés um passo à frente.','Deslize descendo até dobrar um pouco os joelhos.','Segure 2 segundos.','Suba empurrando o chão.'],
+ care:'No começo, não desça muito. Os joelhos ficam alinhados com o segundo dedo do pé.',
+ a:anim('side',['wall:112'],{h:[134,114],t:-90,la:[92,90],ra:[88,88],ll:{t:[160,204],b:-1},rl:{t:[166,204],b:-1}},{h:[134,140]},4000)},
+{id:'flex_joelho',r:['joelho'],n:'Flexão do joelho em pé',d:{s:3,r:12},side:1,
+ steps:['Fique em pé, segurando o encosto de uma cadeira.','Dobre um joelho, levando o calcanhar em direção ao glúteo.','Mantenha os joelhos lado a lado.','Desça devagar. Troque a perna depois da série.'],
+ care:'Não incline o tronco. Movimento controlado na subida e na descida.',
+ a:anim('side',['chairf'],CF(),{rl:[96,200]},3600)},
+
+{id:'calcanhar',r:['tornozelo'],n:'Ponta dos pés',d:{s:3,r:15},
+ steps:['Fique em pé, apoiando as mãos numa cadeira.','Suba na ponta dos pés, tirando os calcanhares do chão.','Segure 1 segundo lá em cima.','Desça devagar.'],
+ care:'Para progredir, faça com uma perna só, sempre com apoio.',
+ a:anim('side',['chairf'],CF({ll:[91,91,0],rl:[89,89,0]}),{h:[162,100],ll:[91,91,52],rl:[89,89,52]},2800)},
+{id:'bombeamento',r:['tornozelo'],n:'Bombeamento do tornozelo',d:{s:2,r:20},
+ steps:['Deite ou sente com as pernas esticadas.','Puxe a ponta dos pés em sua direção.','Depois empurre a ponta dos pés para longe.','Faça num ritmo contínuo.'],
+ care:'Ajuda a circulação. Bom para quem fica muito tempo parado.',
+ a:anim('side',['mat'],LY({ll:[1,0,-100],rl:[-1,0,-96]}),{ll:[1,0,-30],rl:[-1,0,-26]},2000)},
+{id:'equilibrio',r:['tornozelo'],n:'Equilíbrio em um pé',d:{s:3,h:20},side:1,
+ steps:['Fique em pé, perto de uma cadeira ou parede para se apoiar se precisar.','Tire um pé do chão, dobrando o joelho.','Mantenha o equilíbrio, olhando para um ponto fixo.','Troque a perna.'],
+ care:'Comece com apoio. Quando ficar fácil, tente sem apoio, sempre perto da cadeira.',
+ a:anim('side',[],ST(150,110,{la:[66,60],ra:[62,56],rl:[64,108]}),{h:[152,110],la:[70,64],ra:[58,52]},5000)}
+];
+const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
+EXM.elev_frontal.a.vb='-36 -44 372 260';
+const ORDER={ombro:['pendulo','elev_frontal','remada','abd_ombro','encolher'],coluna:['gato','ponte','joelhos_peito','perdigueiro'],cervical:['retracao','encolher','incl_cerv','flex_cerv'],quadril:['ponte','ext_quadril','abd_deitado','sentar','abd_pe'],joelho:['elev_perna','ext_joelho','sentar','mini_agach','flex_joelho'],tornozelo:['bombeamento','calcanhar','equilibrio']};
+
+/* ============ boneco animado (demonstração) ============ */
+const LN={t:70,ua:38,fa:36,th:48,sh:46,ft:13};
+const NEAR='#0f5c4d',FAR='#8fc5b5',PROP='#c3d6cf';
+const dv=a=>{a*=Math.PI/180;return[Math.cos(a),Math.sin(a)]};
+const mv=(p,a,l)=>{const d=dv(a);return[p[0]+d[0]*l,p[1]+d[1]*l]};
+const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+function limb(base,sp,l1,l2){
+ let u,lo,f;
+ if(Array.isArray(sp)){u=sp[0];lo=sp[1];f=sp[2]}
+ else{const t=sp.t;let d=Math.hypot(t[0]-base[0],t[1]-base[1]);d=Math.min(Math.max(d,Math.abs(l1-l2)+1),l1+l2-.2);
+  const a=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))))*180/Math.PI;u=ang(base,t)+(sp.b||1)*a;lo=ang(mv(base,u,l1),t);f=sp.f}
+ const j=mv(base,u,l1),e=mv(j,lo,l2);
+ return{u,lo,f:f??lo-90,j,e};
+}
+function solve(P,v){
+ const H=P.h,t=P.t,front=v==='front',N=mv(H,t,LN.t),hd=P.hd??t,ho=P.ho||[0,0];
+ const HC=mv(N,hd,17);HC[0]+=ho[0];HC[1]+=ho[1];
+ const S0=mv(N,t,-6+(P.sh||0));
+ let SL=S0,SR=S0,HL=H,HR=H;
+ if(front){SL=mv(S0,t+90,-22);SR=mv(S0,t+90,22);HL=mv(H,t+90,-12);HR=mv(H,t+90,12)}
+ return{H,N,HC,hd,t,front,cv:P.cv||0,SL,SR,HL,HR,L:{la:limb(SL,P.la,LN.ua,LN.fa),ra:limb(SR,P.ra,LN.ua,LN.fa),ll:limb(HL,P.ll,LN.th,LN.sh),rl:limb(HR,P.rl,LN.th,LN.sh)}};
+}
+function lerp(a,b,k){
+ if(typeof a==='number'&&typeof b==='number')return a+(b-a)*k;
+ if(Array.isArray(a)&&Array.isArray(b))return a.map((x,i)=>b[i]===undefined?x:lerp(x,b[i],k));
+ if(a&&b&&typeof a==='object'&&typeof b==='object'){const o={};for(const q in a)o[q]=q in b?lerp(a[q],b[q],k):a[q];for(const q in b)if(!(q in o))o[q]=b[q];return o}
+ return a===undefined?b:a;
+}
+function lerpPose(A,B,k,v){
+ const o={};let sa,sb;
+ for(const q of new Set([...Object.keys(A),...Object.keys(B)])){
+  const a=A[q]??B[q],b=B[q]??A[q];
+  if(['la','ra','ll','rl'].includes(q)&&(Array.isArray(a)!==Array.isArray(b)||(!Array.isArray(a)&&(a.f===undefined)!==(b.f===undefined)))){
+   sa=sa||solve(A,v);sb=sb||solve(B,v);const x=sa.L[q],y=sb.L[q];o[q]=lerp([x.u,x.lo,x.f],[y.u,y.lo,y.f],k);
+  }else if(q==='hd'||q==='ho'||q==='sh'||q==='cv'){o[q]=lerp(A[q]??(q==='hd'?A.t:q==='ho'?[0,0]:0),B[q]??(q==='hd'?B.t:q==='ho'?[0,0]:0),k)}
+  else o[q]=lerp(a,b,k);
+ }
+ return o;
+}
+const fx=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+const ln=(a,b,w,c)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function chair(X){return ln([X+104,168],[X+172,168],6,PROP)+ln([X+107,168],[X+107,100],6,PROP)+ln([X+109,168],[X+109,208],5,PROP)+ln([X+169,168],[X+169,208],5,PROP)}
+function propsSVG(list){let o='';for(const p of list){const[k,x]=p.split(':'),X=+x||0;
+ if(k==='table')o+=`<rect x="215" y="124" width="78" height="8" rx="3" fill="${PROP}"/>`+ln([223,132],[223,208],5,PROP)+ln([286,132],[286,208],5,PROP);
+ if(k==='chair')o+=chair(X);
+ if(k==='chairf')o+=ln([212,110],[212,168],6,PROP)+ln([212,168],[272,168],6,PROP)+ln([214,168],[214,208],5,PROP)+ln([270,168],[270,208],5,PROP);
+ if(k==='wall')o+=`<rect x="${X}" y="26" width="9" height="182" rx="2" fill="${PROP}"/>`;
+ if(k==='mat')o+=`<rect x="16" y="205" width="268" height="6" rx="3" fill="#a9d9c8"/>`;
+}return o}
+function drawFig(P,ex){
+ const v=ex.a.v,s=solve(P,v),far=s.front?NEAR:FAR,fl=s.front?8:LN.ft;
+ const arm=(b,l,c)=>ln(b,l.j,10,c)+ln(l.j,l.e,9,c);
+ const leg=(b,l,c)=>ln(b,l.j,13,c)+ln(l.j,l.e,11,c)+ln(l.e,mv(l.e,l.f,fl),8,c);
+ let o='';
+ if((ex.a.p||[]).includes('band'))o+=ln([291,74],s.L.ra.e,2.5,'#e0679a')+`<circle cx="291" cy="74" r="4" fill="#e0679a"/>`;
+ o+=leg(s.HL,s.L.ll,far)+arm(s.SL,s.L.la,far);
+ if(s.front){o+=`<path d="M${fx(s.SL)} L${fx(s.SR)} L${fx(s.HR)} L${fx(s.HL)} Z" fill="${NEAR}" stroke="${NEAR}" stroke-width="12" stroke-linejoin="round"/>`}
+ else{const m=[(s.H[0]+s.N[0])/2,(s.H[1]+s.N[1])/2],pd=dv(s.t-90),c=[m[0]+pd[0]*s.cv*2,m[1]+pd[1]*s.cv*2];
+  o+=`<path d="M${fx(s.H)} Q${fx(c)} ${fx(s.N)}" fill="none" stroke="${NEAR}" stroke-width="19" stroke-linecap="round"/>`}
+ o+=leg(s.HR,s.L.rl,NEAR)+ln(s.N,s.HC,9,NEAR)+arm(s.SR,s.L.ra,NEAR);
+ o+=`<circle cx="${s.HC[0].toFixed(1)}" cy="${s.HC[1].toFixed(1)}" r="12.5" fill="${NEAR}"/>`;
+ const e0=mv(s.HC,s.hd,2.5);
+ if(s.front){const a=mv(e0,s.hd+90,-4.5),b=mv(e0,s.hd+90,4.5);o+=`<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="1.8" fill="#fff"/><circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="1.8" fill="#fff"/>`}
+ else{const a=mv(e0,s.hd+90,6.5);o+=`<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="2" fill="#fff"/>`}
+ return o;
+}
+const FIGS=new Set();
+function fig(el,ex,live=true,k=1){
+ if(!el||!ex)return;
+ el.innerHTML=`<svg viewBox="${ex.a.vb||'0 -2 300 214'}" role="img" aria-label="Demonstração animada: ${esc(ex.n)}">${ex.a.p.includes('mat')?'':ln([10,208],[290,208],3,'#cfe2db')}${propsSVG(ex.a.p)}<g></g></svg>`;
+ const o={g:el.querySelector('svg>g:last-of-type'),ex,t0:performance.now()};
+ paint(o,k);if(live)FIGS.add(o);
+}
+function paint(o,k){const a=o.ex.a;o.g.innerHTML=drawFig(lerpPose(a.A,a.B,k,a.v),o.ex)}
+(function loop(now){for(const o of FIGS){if(!o.g.isConnected){FIGS.delete(o);continue}const ph=((now-o.t0)%o.ex.a.d)/o.ex.a.d;paint(o,(1-Math.cos(ph*2*Math.PI))/2)}requestAnimationFrame(loop)})(performance.now());
+function hydrateFigs(root=document){root.querySelectorAll('[data-fig]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;fig(el,EXM[el.dataset.fig],el.dataset.live==='1')})}
+
+/* ============ rotina ============ */
+function autoItems(regs){
+ const pick=[],lists=regs.map(r=>ORDER[r]||[]);let i=0;
+ while(pick.length<5&&lists.some(l=>l.length>i)){for(const l of lists){const id=l[i];if(id&&!pick.includes(id)&&pick.length<5)pick.push(id)}i++}
+ return pick.map(id=>({id,...EXM[id].d}));
+}
+function routine(){if(!S.routine)S.routine={auto:true,by:'',items:autoItems(S.regions)};return S.routine}
+function doseTxt(it,ex){ex=ex||EXM[it.id];return `${it.s} × ${it.h?it.h+' s':it.r+' rep.'}${ex&&ex.side?' cada lado':''}`}
+function estMin(items){let t=0;for(const it of items){const ex=EXM[it.id];if(!ex)continue;const per=(it.h?it.h:it.r*3.5)*(ex.side?2:1);t+=it.s*per+(it.s-1)*30+20}return Math.max(3,Math.round(t/60))}
+function isPlanned(d){return S.days.includes(d.getDay())}
+
+/* ============ navegação ============ */
+let TAB='hoje',FILTER='todas',CALM=0;
+const ICON={
+ hoje:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ exercicios:'<svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-6 3 2v5M5 12l3-4 4 1 3 3 3 1M10 15l-1-5"/></svg>',
+ evolucao:'<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+ assistente:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
+ ajustes:'<svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'};
+const TABS=[['hoje','Hoje'],['exercicios','Exercícios'],['evolucao','Evolução'],['assistente','Assistente'],['ajustes','Ajustes']];
+function renderTabs(){const n=$('#tabs');n.hidden=!S.on;n.querySelector('.in').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${TAB===k?'on':''}" aria-current="${TAB===k?'page':'false'}">${ICON[k]}${l}</button>`).join('')}
+function render(){
+ renderTabs();
+ if(!S.on){$('#app').innerHTML='';return obRender()}
+ const head=`<header class="top"><img src="icon-192.png" alt=""><span class="t">Fisio Premium</span>${routine().by?`<span class="pill">Rotina de ${esc(routine().by)}</span>`:''}</header>`;
+ $('#app').innerHTML=head+({hoje:vHoje,exercicios:vEx,evolucao:vEvo,assistente:vChat,ajustes:vSet}[TAB])();
+ hydrateFigs($('#app'));
+ if(TAB==='assistente'){const f=$('#askf');f.onsubmit=e=>{e.preventDefault();const i=$('#askq');if(i.value.trim()){chatSend(i.value.trim());i.value=''}};scrollChat()}
+}
+function go(t){TAB=t;window.scrollTo(0,0);render()}
+
+/* ============ HOJE ============ */
+function weekStrip(){
+ const d0=new Date(),mon=addDays(d0,-((d0.getDay()+6)%7));let h='<div class="week" aria-label="Esta semana">';
+ for(let i=0;i<7;i++){const d=addDays(mon,i),k=dkey(d),ok=S.log[k]?.done,cl=[ok?'ok':isPlanned(d)?'pl':'',k===today()?'td':''].join(' ');
+  h+=`<div class="${cl}" title="${DOW3[d.getDay()]} ${d.getDate()}">${DOW[d.getDay()]}<b>${d.getDate()}</b><i></i></div>`}
+ return h+'</div>';
+}
+function painPicker(sel,act){let h='<div class="pain" role="group" aria-label="Intensidade da dor de 0 a 10">';for(let v=0;v<=10;v++)h+=`<button data-act="${act}" data-v="${v}" class="${sel===v?'sel':''}" style="--c:${painColor(v)}" aria-label="Dor ${v}">${v}</button>`;return h+'</div><div class="painlab"><span>0 · sem dor</span><span>5 · moderada</span><span>10 · a pior</span></div>'}
+function vHoje(){
+ const d=new Date(),k=today(),lg=S.log[k]||{},R=routine(),items=R.items.filter(it=>EXM[it.id]);
+ let h=`<div class="hello"><p class="muted">${DOWL[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}</p><h1>${S.name?'Olá, '+esc(S.name)+'!':'Olá!'}</h1></div>`;
+ if(!isStandalone()&&!S.hideInst)h+=`<div class="inst"><span style="font-size:1.6rem">📲</span><div><b>Coloque o app na tela inicial</b>Abre num toque, como um aplicativo.</div><button class="btn sm ghost" data-act="inst">Como</button></div>`;
+ h+=weekStrip();
+ const list=`<ul class="items">${items.map(it=>`<li><div class="thumb" data-fig="${it.id}"></div><div><b>${esc(EXM[it.id].n)}</b><span>${doseTxt(it)}</span></div></li>`).join('')}</ul>`;
+ if(!items.length)h+=`<div class="card"><h2>Monte a sua rotina</h2><p class="muted">Escolha as regiões do corpo em Ajustes ou adicione exercícios na aba Exercícios.</p><br><button class="btn" data-tab="exercicios">Ver exercícios</button></div>`;
+ else if(lg.done)h+=`<div class="card done"><span class="badge y">Feito hoje</span><h2>✓ Rotina de hoje concluída</h2><p class="muted">${lg.pain!=null?'Dor registrada: '+lg.pain+'/10. ':''}Ótimo trabalho, a constância é o que traz resultado.</p><br><button class="btn ghost" data-act="start">Fazer de novo</button></div>`;
+ else if(!isPlanned(d))h+=`<div class="card"><span class="badge">Dia de descanso</span><h2>Hoje é dia de descanso</h2><p class="muted">O descanso também faz parte do tratamento. Quer fazer mesmo assim?</p>${list}<button class="btn line" data-act="start">Fazer a rotina mesmo assim</button></div>`;
+ else h+=`<div class="card rc"><span class="badge">${R.by?'Montada por '+esc(R.by):'Rotina de hoje'}</span><h2>${items.length} exercícios · cerca de ${estMin(items)} min</h2>${list}<button class="btn sun" data-act="start">▶ Começar rotina</button></div>`;
+ h+=`<div class="card"><h2>Como está a sua dor hoje?</h2><p class="muted small">${lg.pain!=null?'Registrado: <b>'+lg.pain+'/10</b>. Toque para alterar.':'Toque de 0 a 10. Leva 2 segundos.'}</p>${painPicker(lg.pain,'pain')}</div>`;
+ if(!R.by)h+=`<div class="card"><span class="badge">Para fisioterapeutas</span><h3>Monte a rotina de um paciente</h3><p class="muted small">Escolha os exercícios e mande o link pelo WhatsApp. O paciente abre no celular e já recebe a rotina pronta.</p><br><button class="btn ghost" data-act="pro">Montar rotina de paciente</button></div>`;
+ h+=`<p class="note">O Fisio Premium é um apoio para a sua rotina e não substitui a avaliação do fisioterapeuta. Sentiu dor forte, formigamento ou piora? Pare e procure um profissional.</p>`;
+ return h;
+}
+
+/* ============ EXERCÍCIOS ============ */
+function vEx(){
+ const inR=new Set(routine().items.map(i=>i.id));
+ const list=EX.filter(e=>FILTER==='todas'||e.r.includes(FILTER));
+ let h=`<h1 style="margin:4px 0 4px">Exercícios</h1><p class="muted small" style="margin-bottom:12px">Toque num exercício para ver a demonstração e o passo a passo.</p>`;
+ h+=`<div class="chips">${[['todas','Todas']].concat(Object.entries(REG).map(([k,r])=>[k,r.i+' '+r.n])).map(([k,l])=>`<button class="chip ${FILTER===k?'on':''}" data-filter="${k}">${l}</button>`).join('')}</div>`;
+ h+=`<div class="grid">${list.map(e=>`<button class="ex" data-ex="${e.id}"><div class="fig" data-fig="${e.id}"></div><div class="tx"><b>${esc(e.n)}</b><span>${e.r.map(r=>REG[r].n).join(' · ')}</span>${inR.has(e.id)?'<span class="in">✓ Na sua rotina</span>':''}</div></button>`).join('')}</div>`;
+ return h;
+}
+function openEx(id){
+ const e=EXM[id];if(!e)return;const R=routine(),it=R.items.find(i=>i.id===id),d=it||e.d;
+ sheet(`<div class="bar"><button class="x" data-act="close" aria-label="Fechar">×</button><h2 style="font-size:1.12rem">${esc(e.n)}</h2></div>
+ <div class="bigfig" data-fig="${id}" data-live="1"></div><p class="cap">Demonstração animada em loop</p>
+ <div class="tags">${e.r.map(r=>`<span>${REG[r].i} ${REG[r].n}</span>`).join('')}${e.side?'<span>Cada lado</span>':''}</div>
+ <div class="dose"><div><b>${d.s}</b><span>séries</span></div><div><b>${d.h?d.h+' s':d.r}</b><span>${d.h?'segurando':'repetições'}</span></div><div><b>30 s</b><span>descanso</span></div></div>
+ <h3>Como fazer</h3><ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="care"><b>Cuidados:</b> ${esc(e.care)}</div>
+ <div class="stack"><button class="btn sun" data-act="one" data-id="${id}">▶ Fazer agora</button>
+ <button class="btn ${it?'red':'ghost'}" data-act="toggle" data-id="${id}">${it?'Tirar da minha rotina':'+ Adicionar à minha rotina'}</button></div>`);
+}
+
+/* ============ EVOLUÇÃO ============ */
+function stats(){
+ const now=new Date();let p7=[],p14=[],m=0;
+ for(let i=0;i<14;i++){const l=S.log[dkey(addDays(now,-i))];if(l&&l.pain!=null)(i<7?p7:p14).push(l.pain)}
+ for(const k in S.log){const d=pkey(k);if(S.log[k].done&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())m++}
+ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+ return{m,a7:avg(p7),a14:avg(p14)};
+}
+function painChart(){
+ const N=30,pts=[];for(let i=N-1;i>=0;i--){const d=addDays(new Date(),-i),l=S.log[dkey(d)];pts.push({d,v:l&&l.pain!=null?l.pain:null})}
+ const has=pts.filter(p=>p.v!=null);if(has.length<2)return`<p class="muted small">Registre a dor por alguns dias para ver o gráfico.</p>`;
+ const W=330,H=160,L=26,B=24,x=i=>L+(W-L-10)*i/(N-1),y=v=>10+(H-B-10)*(1-v/10);
+ let g='';for(const v of[0,5,10])g+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="#e3ece8"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#7b8899">${v}</text>`;
+ for(const i of[0,15,29]){const d=pts[i].d;g+=`<text x="${x(i)}" y="${H-6}" font-size="11" text-anchor="${i===0?'start':i===29?'end':'middle'}" fill="#7b8899">${pad(d.getDate())}/${pad(d.getMonth()+1)}</text>`}
+ const pl=pts.map((p,i)=>p.v==null?null:x(i).toFixed(1)+','+y(p.v).toFixed(1)).filter(Boolean).join(' ');
+ g+=`<polyline points="${pl}" fill="none" stroke="${NEAR}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ pts.forEach((p,i)=>{if(p.v!=null)g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="${painColor(p.v)}" stroke="#fff" stroke-width="1.5"><title>${pad(p.d.getDate())}/${pad(p.d.getMonth()+1)}: dor ${p.v}</title></circle>`});
+ return`<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico da dor nos últimos 30 dias">${g}</svg></div>`;
+}
+function weekBars(){
+ const now=new Date(),mon=addDays(now,-((now.getDay()+6)%7)),W=330,H=130,wk=[];
+ for(let w=7;w>=0;w--){const st=addDays(mon,-7*w);let c=0;for(let i=0;i<7;i++)if(S.log[dkey(addDays(st,i))]?.done)c++;wk.push({st,c})}
+ const bw=26,gap=(W-20-bw*8)/7,y=c=>H-24-(H-44)*c/7;let g='';
+ wk.forEach((w,i)=>{const X=10+i*(bw+gap),Y=y(w.c);g+=`<rect x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${bw}" height="${(H-24-Y).toFixed(1)}" rx="6" fill="${i===7?NEAR:'#9ccbbb'}"/><text x="${(X+bw/2).toFixed(1)}" y="${(Y-5).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="#17233a">${w.c}</text><text x="${(X+bw/2).toFixed(1)}" y="${H-7}" font-size="10" text-anchor="middle" fill="#7b8899">${pad(w.st.getDate())}/${pad(w.st.getMonth()+1)}</text>`});
+ g+=`<line x1="6" x2="${W-6}" y1="${H-24}" y2="${H-24}" stroke="#dbe5e1"/>`;
+ return`<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rotinas feitas por semana">${g}</svg></div>`;
+}
+function calendar(){
+ const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+CALM);const y=b.getFullYear(),mo=b.getMonth(),first=(b.getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),tk=today();
+ let h=`<div class="calnav"><button data-act="calp" aria-label="Mês anterior">‹</button><h3>${MES[mo][0].toUpperCase()+MES[mo].slice(1)} ${y}</h3><button data-act="caln" aria-label="Próximo mês">›</button></div><div class="cal">`;
+ h+=['S','T','Q','Q','S','S','D'].map(x=>`<div class="h">${x}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<div></div>';
+ for(let dd=1;dd<=dim;dd++){const d=new Date(y,mo,dd),k=dkey(d),l=S.log[k],fut=k>tk,cls=['d',l?.done?'ok':(isPlanned(d)&&fut?'pl':''),k===tk?'td':'',(!l?.done&&!isPlanned(d))?'mi':''].join(' ');
+  h+=`<div class="${cls}">${dd}${l&&l.pain!=null?`<small style="color:${l.done?'#ffd76a':painColor(l.pain)}">dor ${l.pain}</small>`:''}</div>`}
+ return h+`</div><div class="legend"><span><i style="background:${NEAR}"></i>Rotina feita</span><span><i style="border:1.5px dashed #9cc9ba"></i>Próximos dias de rotina</span><span><i style="background:#dde4e1"></i>Descanso (número cinza)</span></div>`;
+}
+function vEvo(){
+ const s=stats(),diff=s.a7!=null&&s.a14!=null?s.a7-s.a14:null;
+ const hist=Object.keys(S.log).sort().reverse().filter(k=>S.log[k].done||S.log[k].pain!=null).slice(0,8);
+ return`<h1 style="margin:4px 0 12px">Evolução</h1>
+ <div class="tiles"><div class="tile"><b>${s.m}</b><span>rotinas em ${MES[new Date().getMonth()]}</span></div><div class="tile"><b>${s.a7==null?'–':s.a7.toFixed(1)}</b><span>dor média nos últimos 7 dias</span></div><div class="tile"><b style="color:${diff==null?'inherit':diff<=0?'#1c8c73':'#c94040'}">${diff==null?'–':(diff>0?'+':'')+diff.toFixed(1)}</b><span>em relação aos 7 dias anteriores</span></div></div>
+ <div class="card"><h2>Dor nos últimos 30 dias</h2><p class="muted small" style="margin-bottom:8px">Escala de 0 a 10.</p>${painChart()}</div>
+ <div class="card"><h2>Rotinas por semana</h2><p class="muted small" style="margin-bottom:8px">Últimas 8 semanas. A barra escura é esta semana.</p>${weekBars()}</div>
+ <div class="card">${calendar()}</div>
+ ${hist.length?`<div class="card"><h2>Últimos registros</h2><ul class="hist">${hist.map(k=>{const l=S.log[k],d=pkey(k);return`<li><span class="pv" style="background:${l.pain!=null?painColor(l.pain):'#b8c6c0'}">${l.pain??'–'}</span><div><b>${DOW3[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}</b><br><span class="muted">${l.done?'Rotina feita':'Só registro de dor'}${l.note?' · “'+esc(l.note)+'”':''}</span></div></li>`}).join('')}</ul></div>`:''}
+ <button class="btn ghost" data-act="report">📤 Enviar relatório ao fisioterapeuta</button><br>`;
+}
+function reportText(){
+ const s=stats(),now=new Date();let done=0,lines=[];
+ for(let i=13;i>=0;i--){const d=addDays(now,-i),l=S.log[dkey(d)];if(l?.done)done++;if(l&&(l.done||l.pain!=null))lines.push(`${pad(d.getDate())}/${pad(d.getMonth()+1)}: ${l.done?'rotina feita':'sem rotina'}${l.pain!=null?', dor '+l.pain+'/10':''}${l.note?' ('+l.note+')':''}`)}
+ return`Relatório Fisio Premium${S.name?' · '+S.name:''}\nÚltimos 14 dias: ${done} rotinas feitas.\nDor média (7 dias): ${s.a7==null?'sem registro':s.a7.toFixed(1)+'/10'}${s.a14!=null?' · semana anterior: '+s.a14.toFixed(1)+'/10':''}\n\n${lines.join('\n')||'Sem registros ainda.'}\n\nRotina atual: ${routine().items.map(it=>EXM[it.id]?.n+' ('+doseTxt(it)+')').join('; ')}`;
+}
+async function shareText(t){if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(t)}
+
+/* ============ ASSISTENTE ============ */
+const KB=[
+ {k:['doer','doi','doendo','com dor','sentir dor','sinto dor','dor durante','posso fazer com dor','machuca'],a:'Um pouco de desconforto durante o exercício é comum. Use a regra do semáforo:\n🟢 Dor de 0 a 3: pode continuar.\n🟡 De 4 a 5: diminua o movimento, as repetições ou a carga.\n🔴 Acima de 5: pare aquele exercício.\nA dor não deve piorar no dia seguinte. Se piorar, faça menos na próxima vez e comente com o seu fisioterapeuta.'},
+ {k:['dia seguinte','dolorid','no outro dia','depois do exercicio','depois de fazer','muscular'],a:'Sentir a musculatura um pouco dolorida 1 ou 2 dias depois é normal, principalmente no começo. Isso melhora sozinho e diminui com a prática. O sinal de alerta é a dor da sua queixa piorar (aquela dor que te trouxe aqui). Nesse caso, reduza a rotina e fale com o seu fisioterapeuta.'},
+ {k:['quantas vezes','frequencia','todo dia','todos os dias','por semana','quantos dias','diariamente'],a:'Para a maioria das rotinas leves, de 3 a 5 vezes por semana funciona bem. Alongamentos e mobilidade podem ser diários. Você escolhe os dias em Ajustes. Se o seu fisioterapeuta passou outra frequência, siga a dele.'},
+ {k:['esqueci','faltei','pulei','nao fiz','perdi o dia','deixei de fazer'],a:'Sem problema. Não precisa compensar fazendo em dobro: retome no próximo dia de rotina. Para não esquecer, ative o lembrete em Ajustes › Lembrete.'},
+ {k:['respir','prender o ar','folego'],a:'Respire o tempo todo, sem prender o ar. Uma dica: solte o ar na hora do esforço (subir, puxar, empurrar) e puxe o ar ao voltar.'},
+ {k:['descanso','descansar','intervalo','entre as series','pausa'],a:'O app dá 30 segundos de descanso entre as séries. Se precisar de mais tempo, tudo bem: o importante é fazer o movimento com qualidade. Quando estiver pronto, toque em “Pular descanso”.'},
+ {k:['aquec','antes de comecar','alongar antes','alongamento antes'],a:'Antes da rotina, caminhe pela casa por 2 ou 3 minutos e faça movimentos leves com os braços e as pernas. Os alongamentos rendem melhor com o corpo aquecido.'},
+ {k:['gelo','calor','compressa','bolsa','quente','frio','gelada'],a:'Regra geral:\n❄️ Gelo, por 15 a 20 minutos e sempre com um pano entre a pele e o gelo, ajuda na dor de uma lesão recente ou quando há inchaço.\n♨️ Calor morno, por 15 a 20 minutos, relaxa a musculatura em dores mais antigas, de tensão.\nNão use calor em região inchada ou quente. Na dúvida, pergunte ao seu fisioterapeuta.'},
+ {k:['escala','registrar a dor','registro da dor','nota da dor','0 a 10','zero a dez','anotar a dor'],a:'Na escala de dor, 0 é sem dor e 10 é a pior dor que você imagina. Registre todo dia mais ou menos no mesmo horário: na aba Hoje, toque no número. Você vê a evolução no gráfico da aba Evolução e pode mandar o relatório para o seu fisioterapeuta.'},
+ {k:['facil','progredir','aumentar','mais dificil','carga','peso','caneleira','halter'],a:'Ficou fácil? Aumente aos poucos, uma coisa de cada vez:\n1. Mais repetições (de 10 para 12 ou 15).\n2. Uma série a mais.\n3. Carga leve: garrafinha de água, caneleira ou faixa mais forte.\nVocê ajusta séries e repetições em Ajustes › Minha rotina.'},
+ {k:['dificil','nao consigo fazer','pesado','cansa','cansativo','muito puxado'],a:'Se está difícil, diminua: menos repetições, uma série a menos ou um movimento menor. É melhor fazer pouco e bem do que muito e com dor. Ajuste em Ajustes › Minha rotina.'},
+ {k:['hernia','ciatic','bico de papagaio','artrose','tendinite','bursite','lesao','cirurgia','operei','operado','fratura','luxacao','condromalacia','menisco','ligamento','lca','fibromialgia','escoliose','protese'],a:'Para essa condição, os exercícios precisam ser escolhidos por um fisioterapeuta, que avalia o seu caso. O app ajuda você a cumprir a rotina que ele indicar: peça para ele montar a sua rotina no modo fisioterapeuta e mandar o link. Enquanto isso, prefira movimentos leves e sem dor.'},
+ {k:['gravida','gestante','gravidez','idoso','idosa','pressao alta','hipertens','diabet','osteoporose','coracao','cardiac'],a:'Nesses casos, converse com o seu médico ou fisioterapeuta antes de começar. Em geral, exercícios leves fazem bem, mas a escolha e a intensidade dependem de cada pessoa.'},
+ {k:['lembrete','notifica','avisar','alarme','horario','me lembrar'],a:'Em Ajustes › Lembrete, escolha os dias e o horário e toque em “Google Agenda” (Android) ou “Calendário do iPhone”. A rotina entra na agenda do seu celular, que te avisa no horário, mesmo com o app fechado.'},
+ {k:['instalar','tela inicial','baixar','icone','atalho','app store','play store','aplicativo'],a:'O Fisio Premium funciona direto no navegador, sem ocupar espaço.\n📱 iPhone (Safari): toque em Compartilhar › “Adicionar à Tela de Início”.\n🤖 Android (Chrome): toque nos 3 pontinhos › “Instalar app” ou “Adicionar à tela inicial”.\nDepois é só abrir pelo ícone.'},
+ {k:['trocar exercicio','mudar a rotina','mudar exercicio','tirar exercicio','adicionar exercicio','editar','escolher exercicio','outro exercicio','trocar a rotina'],a:'Na aba Exercícios, toque em um exercício e use “Adicionar à minha rotina” ou “Tirar da minha rotina”. Em Ajustes › Minha rotina você muda séries e repetições, ou troca as regiões do corpo para o app montar uma nova rotina.'},
+ {k:['paciente','pacientes','enviar rotina','mandar rotina','mandar para','link','sou fisio','modo fisioterapeuta'],a:'No modo fisioterapeuta (aba Hoje ou Ajustes › Montar rotina de paciente), você escolhe os exercícios, as séries e as repetições e manda o link pelo WhatsApp. O paciente abre no celular e a rotina entra pronta no app dele, com lembretes e registro da dor. Depois ele te manda o relatório de evolução pela aba Evolução.'},
+ {k:['quanto tempo','melhorar','resultado','quando vou','demora','vai melhorar'],a:'Muitas pessoas sentem diferença com 2 a 4 semanas de rotina constante. A força melhora de forma mais clara entre 6 e 8 semanas. Constância vale mais que intensidade: acompanhe a dor e as rotinas na aba Evolução.'},
+ {k:['postura','computador','trabalho','sentado','home office','escritorio','mesa'],a:'Para quem passa muito tempo sentado:\n• Levante e se mexa a cada 40 ou 50 minutos.\n• Tela na altura dos olhos e pés apoiados.\n• Faça “Queixo para trás” e “Encolher e soltar os ombros” durante o dia.\nNão existe postura perfeita: a melhor postura é a próxima, ou seja, mudar de posição.'},
+ {k:['dados','privacidade','salvo','salva','perder','trocar de celular','backup','apagar'],a:'Os seus registros ficam salvos neste aparelho, no navegador. Se você limpar os dados do navegador ou trocar de celular, o histórico não vai junto. Dica: mande o relatório para o seu fisioterapeuta de vez em quando, assim ele fica guardado.'},
+ {k:['reembolso','garantia','devolver','cancelar','dinheiro de volta','estorno'],a:'Você tem 7 dias de garantia. Para pedir o reembolso, use o e-mail de confirmação da compra que a Cakto te mandou e siga as instruções de reembolso.'},
+ {k:['repeticoes','series','quantas rep'],a:'Cada exercício já vem com séries e repetições sugeridas. Faça devagar, com controle: cerca de 2 segundos para ir e 2 para voltar. Em Ajustes › Minha rotina você ajusta os números.'},
+ {k:['caminhar','caminhada','andar','academia','musculacao','pilates','correr','corrida','bicicleta','natacao'],a:'Na maioria dos casos, sim: manter-se ativo ajuda na recuperação. Comece leve e aumente aos poucos. Se alguma atividade piorar a sua dor, reduza e converse com o seu fisioterapeuta.'},
+ {k:['oi','ola','bom dia','boa tarde','boa noite','tudo bem','e ai'],a:'Olá! 😊 Eu tiro dúvidas gerais sobre a sua rotina, a dor, os lembretes e o uso do app. Pergunte o que quiser.'},
+ {k:['obrigad','valeu','show','top','otimo'],a:'Por nada! Bons exercícios. 💪'}
+];
+const RED=['formig','dorment','dormencia','perdi a forca','perda de forca','sem forca','febre','nao consigo andar','nao consigo mexer','urina','fezes','incontin','cai ','caiu','queda','acidente','inchou','muito inchado','roxo','dor no peito','falta de ar','desmai','pior a cada dia','insuportavel','dor muito forte','dor forte','travou','travei'];
+function answer(q){
+ const t=norm(q);
+ if(RED.some(w=>t.includes(' '+w)))return{w:1,a:'⚠️ Isso merece atenção. Pare os exercícios e procure um fisioterapeuta ou médico.\nProcure atendimento de urgência se houver dor no peito, falta de ar, perda de força, dormência que aumenta, ou perda de controle da urina ou das fezes.'};
+ if(/ (minha rotina|rotina de hoje|exercicios de hoje|o que (eu )?faco hoje|o que fazer hoje)/.test(t)){const it=routine().items;return{a:it.length?'A sua rotina tem:\n'+it.map(i=>'• '+EXM[i.id].n+' · '+doseTxt(i)).join('\n')+'\nCerca de '+estMin(it)+' minutos. Toque em “Começar rotina” na aba Hoje.':'A sua rotina está vazia. Escolha exercícios na aba Exercícios.'}}
+ if(/ (evolucao|como estou|minha dor|progresso|media)/.test(t)){const s=stats();return{a:`Neste mês você fez ${s.m} rotina${s.m===1?'':'s'}.`+(s.a7!=null?`\nDor média nos últimos 7 dias: ${s.a7.toFixed(1)}/10`+(s.a14!=null?` (nos 7 dias anteriores: ${s.a14.toFixed(1)}).`:'.'):'\nAinda não há registros de dor nesta semana. Registre na aba Hoje.')}}
+ let best=null,score=0;
+ for(const e of KB){let sc=0;for(const w of e.k)if(t.includes(' '+w))sc+=w.length>4?2:1;if(sc>score){score=sc;best=e}}
+ if(best)return{a:best.a};
+ return{a:'Ainda não sei responder isso. Eu respondo dúvidas gerais sobre a rotina, a dor, os lembretes e o uso do app. Para algo específico do seu caso, fale com o seu fisioterapeuta.\nExperimente uma das perguntas abaixo.'};
+}
+const SUGS=['Posso fazer com dor?','Quantas vezes por semana?','Gelo ou calor?','Esqueci de fazer ontem','Como ativo o lembrete?','Como mando a rotina para um paciente?'];
+function vChat(){
+ const m=S.chat.length?S.chat:[{f:'b',t:`Olá${S.name?', '+S.name:''}! Sou o assistente do Fisio Premium. Tiro dúvidas gerais sobre a sua rotina, a dor e o uso do app.\nNão substituo o seu fisioterapeuta.`}];
+ return`<h1 style="margin:4px 0 2px">Assistente</h1><p class="muted small" style="margin-bottom:14px">Dúvidas gerais sobre a rotina. Não substitui o fisioterapeuta.</p>
+ <div class="chat" id="chat">${m.map(x=>`<div class="msg ${x.f}${x.w?' w':''}">${esc(x.t)}</div>`).join('')}</div>
+ <div class="sugs">${SUGS.map(s=>`<button data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div><div style="height:70px"></div>
+ <div class="ask"><form id="askf"><input id="askq" placeholder="Escreva a sua dúvida" autocomplete="off" aria-label="Sua dúvida"><button>Enviar</button></form></div>`;
+}
+function scrollChat(){window.scrollTo(0,document.body.scrollHeight)}
+function chatSend(q){
+ S.chat.push({f:'u',t:q});save();render();
+ const c=$('#chat');const ty=document.createElement('div');ty.className='msg b';ty.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';c.appendChild(ty);scrollChat();
+ setTimeout(()=>{const r=answer(q);S.chat.push({f:'b',t:r.a,w:r.w});S.chat=S.chat.slice(-40);save();if(TAB==='assistente'){render()}},650);
+}
+
+/* ============ AJUSTES ============ */
+function vSet(){
+ const R=routine();
+ return`<h1 style="margin:4px 0 12px">Ajustes</h1>
+ <div class="card"><h2>Seu nome</h2><label class="field"><input type="text" id="nm" value="${esc(S.name)}" placeholder="Como quer ser chamado(a)" maxlength="30"></label></div>
+ <div class="card"><h2>Dias e horário</h2><p class="muted small">Os dias da sua rotina e a hora do lembrete.</p><br><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button data-day="${d}" class="${S.days.includes(d)?'on':''}" aria-pressed="${S.days.includes(d)}">${DOW3[d]}</button>`).join('')}</div>
+ <label class="field"><span>Horário</span><input type="time" id="tm" value="${S.time}"></label></div>
+ <div class="card"><h2>🔔 Lembrete</h2><p class="muted small">Coloque a rotina na agenda do celular. Ele te avisa no horário, mesmo com o app fechado.</p><br>
+ <div class="stack"><a class="btn" href="${gcal()}" target="_blank" rel="noopener">Google Agenda (Android)</a><button class="btn line" data-act="ics">Calendário do iPhone</button></div>
+ <p class="muted small" style="margin-top:10px">Mudou os dias ou o horário? Adicione o lembrete de novo e apague o antigo na agenda.</p></div>
+ <div class="card"><h2>Minha rotina</h2><p class="muted small">${R.by?'Montada por '+esc(R.by)+'.':R.auto?'Montada pelo app com base nas regiões escolhidas.':'Personalizada por você.'} Toque em − e + para ajustar.</p>
+ <ul class="set">${R.items.filter(i=>EXM[i.id]).map((it,i)=>`<li><div class="nm"><b>${esc(EXM[it.id].n)}</b><span class="muted small">${EXM[it.id].side?'cada lado':''}</span></div>
+ <span class="step"><button data-st="${i}" data-f="s" data-d="-1" aria-label="Menos séries">−</button><output>${it.s} sér.</output><button data-st="${i}" data-f="s" data-d="1" aria-label="Mais séries">+</button></span>
+ <span class="step"><button data-st="${i}" data-f="${it.h?'h':'r'}" data-d="-1" aria-label="Menos">−</button><output>${it.h?it.h+'s':it.r+'x'}</output><button data-st="${i}" data-f="${it.h?'h':'r'}" data-d="1" aria-label="Mais">+</button></span>
+ <button class="rm" data-rm="${i}" aria-label="Tirar ${esc(EXM[it.id].n)}">×</button></li>`).join('')||'<li class="muted">Nenhum exercício.</li>'}</ul><br>
+ <div class="stack"><button class="btn ghost" data-tab="exercicios">+ Adicionar exercícios</button></div></div>
+ <div class="card"><h2>Regiões do corpo</h2><p class="muted small">Ao trocar, o app monta uma nova rotina com essas regiões.</p><br><div class="wrapchips">${Object.entries(REG).map(([k,r])=>`<button class="chip ${S.regions.includes(k)?'on':''}" data-reg="${k}">${r.i} ${r.n}</button>`).join('')}</div><br><button class="btn line" data-act="remake">Montar nova rotina com estas regiões</button></div>
+ <div class="card"><span class="badge">Para fisioterapeutas</span><h2>Rotina para um paciente</h2><p class="muted small">Escolha os exercícios e envie o link pelo WhatsApp.</p><br><button class="btn ghost" data-act="pro">Montar rotina de paciente</button></div>
+ <div class="card"><h2>📲 App na tela inicial</h2><p class="muted small">${isStandalone()?'✓ Você já está usando o app instalado.':isIOS?'No Safari, toque em Compartilhar › “Adicionar à Tela de Início”.':'No Chrome, toque nos 3 pontinhos › “Instalar app” ou “Adicionar à tela inicial”.'}</p>${!isStandalone()&&DEFERRED?'<br><button class="btn" data-act="install">Instalar agora</button>':''}</div>
+ <div class="card"><h2>Sobre</h2><p class="muted small">O Fisio Premium é um apoio para a rotina de exercícios. Ele não substitui a avaliação nem o acompanhamento de um fisioterapeuta. Os seus dados ficam salvos só neste aparelho.</p><br><button class="btn red" data-act="reset">Apagar todos os meus dados</button></div>`;
+}
+function gcal(){
+ const[hh,mm]=S.time.split(':').map(Number),d=new Date(),f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
+ const s=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm),e=new Date(s.getTime()+15*60000),by=(S.days.length?S.days:[1,2,3,4,5]).map(x=>['SU','MO','TU','WE','TH','FR','SA'][x]).join(',');
+ return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Rotina de exercícios · Fisio Premium')+'&details='+encodeURIComponent('Hora da sua rotina! Abra o app: '+appURL())+'&dates='+f(s)+'/'+f(e)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+by)+'&ctz='+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo');
+}
+function ics(){
+ const[hh,mm]=S.time.split(':').map(Number),d=new Date(),f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
+ const s=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm),by=(S.days.length?S.days:[1,2,3,4,5]).map(x=>['SU','MO','TU','WE','TH','FR','SA'][x]).join(',');
+ const u=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fisio Premium//PT-BR','BEGIN:VEVENT','UID:fisiopremium-'+Date.now()+'@fisio','DTSTAMP:'+u,'DTSTART:'+f(s),'DURATION:PT15M','RRULE:FREQ=WEEKLY;BYDAY='+by,'SUMMARY:Rotina de exercícios · Fisio Premium','DESCRIPTION:Hora da sua rotina! Abra o app: '+appURL(),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora da rotina de exercícios','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.download='lembrete-fisio-premium.ics';document.body.appendChild(a);a.click();a.remove();
+}
+const appURL=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+
+/* ============ modo fisioterapeuta ============ */
+let PRO=new Map();
+function openPro(){
+ PRO=new Map();
+ sheet(`<div class="bar"><button class="x" data-act="close" aria-label="Fechar">×</button><h2 style="font-size:1.12rem">Rotina para um paciente</h2></div>
+ <p class="muted small">Escolha os exercícios. O paciente recebe um link e a rotina entra pronta no app dele.</p>
+ <label class="field"><span>Seu nome (aparece para o paciente)</span><input type="text" id="pro-me" value="${esc(S.pro)}" placeholder="Ex.: Dra. Ana" maxlength="30"></label>
+ <label class="field"><span>Nome do paciente</span><input type="text" id="pro-pt" placeholder="Ex.: João" maxlength="30"></label>
+ <div id="pro-list">${proList()}</div>
+ <div class="sticky"><button class="btn sun" data-act="prosend" id="pro-send" disabled>Enviar pelo WhatsApp</button><button class="btn line" data-act="procopy" style="margin-top:10px" id="pro-copy" disabled>Copiar link</button></div>`);
+}
+function proList(){
+ return Object.entries(REG).map(([rk,r])=>`<h3 style="margin:16px 0 4px">${r.i} ${r.n}</h3>`+EX.filter(e=>e.r[0]===rk).map(e=>{const s=PRO.get(e.id);return`<div class="ck"><input type="checkbox" id="pk-${e.id}" data-pk="${e.id}" ${s?'checked':''}><label class="nm" for="pk-${e.id}"><b>${esc(e.n)}</b><span class="muted small">${s?doseTxt(s,e):doseTxt(e.d,e)}</span></label>${s?`<span class="step"><button data-ps="${e.id}" data-f="s" data-d="-1" aria-label="Menos séries">−</button><output>${s.s}</output><button data-ps="${e.id}" data-f="s" data-d="1" aria-label="Mais séries">+</button></span><span class="step"><button data-ps="${e.id}" data-f="${s.h?'h':'r'}" data-d="-1" aria-label="Menos">−</button><output>${s.h?s.h+'s':s.r}</output><button data-ps="${e.id}" data-f="${s.h?'h':'r'}" data-d="1" aria-label="Mais">+</button></span>`:''}</div>`}).join('')).join('');
+}
+function proRefresh(){$('#pro-list').innerHTML=proList();const n=PRO.size;$('#pro-send').disabled=!n;$('#pro-copy').disabled=!n;$('#pro-send').textContent=n?`Enviar ${n} exercício${n>1?'s':''} pelo WhatsApp`:'Enviar pelo WhatsApp'}
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function proLink(){S.pro=$('#pro-me').value.trim();save();return appURL()+'#r='+b64e({b:S.pro,p:$('#pro-pt').value.trim(),i:[...PRO].map(([id,s])=>[id,s.s,s.r||0,s.h||0])})}
+function proMsg(){const p=$('#pro-pt').value.trim();return`Olá${p?', '+p:''}! Montei a sua rotina de exercícios no app Fisio Premium. Abra este link no celular:\n${proLink()}\n\nO app te mostra cada exercício, lembra o horário e você registra a dor. Qualquer dúvida, me chame.`}
+function checkImport(){
+ const m=location.hash.match(/#r=([\w-]+)/);if(!m)return;
+ let d;try{d=b64d(m[1])}catch(e){return}
+ const items=(d.i||[]).filter(x=>EXM[x[0]]).map(([id,s,r,h])=>h?{id,s,h}:{id,s,r});
+ history.replaceState(null,'',location.pathname);if(!items.length)return;
+ sheet(`<div class="bar"><button class="x" data-act="close" aria-label="Fechar">×</button></div>
+ <span class="badge">Nova rotina</span><h1>${d.b?esc(d.b)+' montou':'Montaram'} uma rotina para você${d.p?', '+esc(d.p):''}</h1><p class="muted" style="margin:8px 0 4px">${items.length} exercícios · cerca de ${estMin(items)} min</p>
+ <ul class="items">${items.map(it=>`<li><div class="thumb" data-fig="${it.id}"></div><div><b>${esc(EXM[it.id].n)}</b><span>${doseTxt(it)}</span></div></li>`).join('')}</ul>
+ <button class="btn sun" data-act="import">Usar esta rotina</button>`);
+ IMPORT={items,by:d.b||'seu fisioterapeuta',p:d.p||''};
+}
+let IMPORT=null;
+
+/* ============ camadas (telas por cima) ============ */
+function sheet(html){$('#layer').innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="in">${html}</div></div>`;hydrateFigs($('#layer'));document.body.style.overflow='hidden'}
+function closeLayer(){$('#layer').innerHTML='';document.body.style.overflow='';stopTimers();releaseWake()}
+
+/* ============ player da rotina ============ */
+let PL=null,TMR=null,WAKE=null;
+function stopTimers(){if(TMR){clearInterval(TMR);TMR=null}}
+async function keepAwake(){try{WAKE=await navigator.wakeLock?.request('screen')}catch(e){}}
+function releaseWake(){try{WAKE&&WAKE.release()}catch(e){}WAKE=null}
+let AC=null;
+function beep(n=1){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*.22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.start(t);o.stop(t+.2)}}catch(e){}if(n>0)try{navigator.vibrate&&navigator.vibrate(n>1?[150,80,150]:180)}catch(e){}}
+function startPlayer(items){
+ items=items.filter(it=>EXM[it.id]);if(!items.length)return;
+ PL={items,i:0,set:1,mode:'ready',left:0,side:1,t0:Date.now()};keepAwake();beep(0);plRender();
+}
+function plRender(){
+ stopTimers();
+ const it=PL.items[PL.i],ex=EXM[it.id],n=PL.items.length,pct=Math.round(100*(PL.i+(PL.set-1)/it.s)/n);
+ if(PL.mode==='end')return plEnd();
+ let body='';
+ if(PL.mode==='rest'){
+  const nx=PL.next;const nex=EXM[PL.items[nx.i].id];
+  body=`<div class="restbox"><p>Descanse</p><div class="count" id="cnt">${PL.left}</div><p>${nx.i!==PL.i?'A seguir: <b style="color:#fff">'+esc(nex.n)+'</b>':'A seguir: série '+nx.set+' de '+it.s}</p></div>
+  <div class="bigfig" data-fig="${PL.items[nx.i].id}" data-live="1"></div>
+  <div class="pl-act stack"><button class="btn" data-act="skiprest">Pular descanso</button><button class="btn line" data-act="addrest">+15 s</button></div>`;
+ }else{
+  body=`<div class="bigfig" data-fig="${it.id}" data-live="1"></div>
+  <div class="pl-h"><h2>${esc(ex.n)}</h2></div>
+  <div class="setinfo">Série ${PL.set} de ${it.s} · ${it.h?'segure '+it.h+' s':it.r+' repetições'}${ex.side?(it.h?' · lado '+PL.side:' cada lado'):''}</div>
+  <div class="dots">${Array.from({length:it.s},(_,i)=>`<i class="${i<PL.set-1?'on':''}"></i>`).join('')}</div>
+  ${PL.mode==='timer'?`<div class="count" id="cnt">${PL.left}</div><p class="muted" style="text-align:center">${ex.side?'Lado '+PL.side+' de 2':'Segure firme e respire'}</p>`:''}
+  <details${PL.i===0&&PL.set===1?' open':''}><summary>Como fazer</summary><ol class="steps">${ex.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="care" style="margin:0"><b>Cuidados:</b> ${esc(ex.care)}</div></details>
+  <div class="pl-act stack">${it.h?(PL.mode==='timer'?`<button class="btn line" data-act="stoptimer">Parar o tempo</button>`:`<button class="btn sun" data-act="timer">▶ Iniciar ${it.h} s${ex.side?' (lado '+PL.side+')':''}</button>`):`<button class="btn sun" data-act="setdone">✓ Série feita</button>`}
+  <button class="btn line" data-act="skipex">Pular este exercício</button></div>`;
+ }
+ $('#layer').innerHTML=`<div class="player" role="dialog" aria-modal="true" aria-label="Rotina em andamento"><div class="in"><div class="row"><button class="x" data-act="quit" aria-label="Sair da rotina">×</button><div class="prog"><i style="width:${pct}%"></i></div><span class="small muted">${PL.i+1}/${n}</span></div>${body}</div></div>`;
+ document.body.style.overflow='hidden';hydrateFigs($('#layer'));
+ if(PL.mode==='rest'||PL.mode==='timer'){TMR=setInterval(()=>{PL.left--;const c=$('#cnt');if(c)c.textContent=Math.max(0,PL.left);if(PL.left<=3&&PL.left>0)beep(1);if(PL.left<=0){stopTimers();PL.mode==='rest'?endRest():endTimer()}},1000)}
+}
+function nextPos(){const it=PL.items[PL.i];if(PL.set<it.s)return{i:PL.i,set:PL.set+1};if(PL.i<PL.items.length-1)return{i:PL.i+1,set:1};return null}
+function setDone(){PL.side=1;const nx=nextPos();if(!nx){PL.mode='end';beep(2);return plRender()}PL.next=nx;PL.mode='rest';PL.left=30;plRender()}
+function endRest(){beep(2);PL.i=PL.next.i;PL.set=PL.next.set;PL.side=1;PL.mode='ready';plRender()}
+function endTimer(){const it=PL.items[PL.i],ex=EXM[it.id];beep(2);if(ex.side&&PL.side===1){PL.side=2;PL.mode='ready';toast('Troque o lado');return plRender()}setDone()}
+function plEnd(){
+ const mins=Math.max(1,Math.round((Date.now()-PL.t0)/60000)),k=today();PL.pain=S.log[k]?.pain??null;
+ $('#layer').innerHTML=`<div class="player"><div class="in"><div class="end"><div class="big">🎉</div><h1>Rotina concluída!</h1><p class="muted">${PL.items.length} exercício${PL.items.length>1?'s':''} em ${mins} min. Mandou bem.</p></div>
+ <div class="card" style="margin-top:22px"><h2>Como está a dor agora?</h2>${painPicker(PL.pain,'endpain')}<label class="field"><span>Observação (opcional)</span><textarea id="obs" rows="2" placeholder="Ex.: senti o joelho no agachamento"></textarea></label></div>
+ <div class="pl-act"><button class="btn sun" data-act="finish">Salvar e concluir</button></div></div></div>`;
+}
+
+/* ============ boas-vindas ============ */
+let OB={step:0,regions:[],days:[1,2,3,4,5],time:'19:00',name:''};
+function obRender(){
+ const dots=`<div class="obdots">${[0,1,2].map(i=>`<i class="${i<=OB.step?'on':''}"></i>`).join('')}</div>`;let h='';
+ if(OB.step===0)h=`<img class="logo" src="icon-192.png" alt=""><h1>Bem-vindo(a) ao Fisio Premium</h1><p class="muted">A sua rotina de exercícios no celular: demonstração de cada movimento, lembrete na hora certa e registro da dor.</p>
+ <label class="field" style="margin-top:22px"><span>Como quer ser chamado(a)?</span><input type="text" id="obn" value="${esc(OB.name)}" placeholder="Seu nome (opcional)" maxlength="30"></label>
+ <div class="foot">${dots}<button class="btn sun" data-act="ob1">Começar</button></div>`;
+ if(OB.step===1)h=`<h1>Onde você quer cuidar?</h1><p class="muted">Escolha uma ou mais regiões. O app monta a rotina com exercícios para elas.</p>
+ <div class="reg">${Object.entries(REG).map(([k,r])=>`<button data-obr="${k}" class="${OB.regions.includes(k)?'on':''}" aria-pressed="${OB.regions.includes(k)}"><i>${r.i}</i>${r.n}</button>`).join('')}</div>
+ <div class="foot">${dots}<button class="btn sun" data-act="ob2" ${OB.regions.length?'':'disabled'}>Continuar</button><button class="btn line" data-act="obback" style="margin-top:10px">Voltar</button></div>`;
+ if(OB.step===2)h=`<h1>Quando você vai fazer?</h1><p class="muted">Escolha os dias e o horário. Depois você pode ativar o lembrete no celular.</p><br>
+ <div class="days">${[1,2,3,4,5,6,0].map(d=>`<button data-obd="${d}" class="${OB.days.includes(d)?'on':''}" aria-pressed="${OB.days.includes(d)}">${DOW3[d]}</button>`).join('')}</div>
+ <label class="field"><span>Horário</span><input type="time" id="obt" value="${OB.time}"></label>
+ <div class="foot">${dots}<button class="btn sun" data-act="ob3" ${OB.days.length?'':'disabled'}>Montar minha rotina</button><button class="btn line" data-act="obback" style="margin-top:10px">Voltar</button></div>`;
+ $('#layer').innerHTML=`<div class="ob"><div class="in">${h}</div></div>`;
+}
+
+/* ============ cliques ============ */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-act],a');if(!b)return;const d=b.dataset;
+ if(d.tab){closeLayer();return go(d.tab)}
+ if(d.filter){FILTER=d.filter;return render()}
+ if(d.ex)return openEx(d.ex);
+ if(d.sug)return chatSend(d.sug);
+ if(d.obr){const i=OB.regions.indexOf(d.obr);i<0?OB.regions.push(d.obr):OB.regions.splice(i,1);return obRender()}
+ if(d.obd){const v=+d.obd,i=OB.days.indexOf(v);i<0?OB.days.push(v):OB.days.splice(i,1);return obRender()}
+ if(d.day){const v=+d.day,i=S.days.indexOf(v);i<0?S.days.push(v):S.days.splice(i,1);save();return render()}
+ if(d.reg){const i=S.regions.indexOf(d.reg);i<0?S.regions.push(d.reg):S.regions.splice(i,1);save();return render()}
+ if(d.st){const it=routine().items[+d.st],f=d.f,step=f==='h'?5:f==='r'?1:1;it[f]=Math.max(f==='h'?10:1,Math.min(f==='s'?6:f==='h'?120:30,it[f]+step*(+d.d)));S.routine.auto=false;save();return render()}
+ if(d.rm){routine().items.splice(+d.rm,1);S.routine.auto=false;save();return render()}
+ if(d.ps){const s=PRO.get(d.ps),f=d.f;s[f]=Math.max(f==='h'?10:1,Math.min(f==='s'?6:f==='h'?120:30,s[f]+(f==='h'?5:1)*(+d.d)));return proRefresh()}
+ const a=d.act;if(!a)return;
+ const R=()=>routine();
+ switch(a){
+  case'close':closeLayer();render();break;
+  case'start':startPlayer(R().items);break;
+  case'one':{const e2=EXM[d.id];const it=R().items.find(i=>i.id===d.id)||{id:d.id,...e2.d};startPlayer([it]);break}
+  case'toggle':{const r=R(),i=r.items.findIndex(x=>x.id===d.id);if(i>=0){r.items.splice(i,1);toast('Tirado da sua rotina')}else{r.items.push({id:d.id,...EXM[d.id].d});toast('Adicionado à sua rotina')}r.auto=false;save();openEx(d.id);render();break}
+  case'pain':{const k=today();S.log[k]=Object.assign(S.log[k]||{},{pain:+d.v});save();render();toast('Dor registrada: '+d.v+'/10');break}
+  case'endpain':PL.pain=+d.v;document.querySelectorAll('[data-act=endpain]').forEach(x=>x.classList.toggle('sel',x===b));break;
+  case'finish':{const k=today(),o=$('#obs').value.trim();S.log[k]=Object.assign(S.log[k]||{},{done:true,ex:PL.items.map(i=>i.id)});if(PL.pain!=null)S.log[k].pain=PL.pain;if(o)S.log[k].note=o;save();PL=null;closeLayer();TAB='hoje';render();toast('Rotina salva! ✓');break}
+  case'quit':if(confirm('Sair da rotina? Esta rotina não será marcada como feita.')){PL=null;closeLayer();render()}break;
+  case'setdone':setDone();break;
+  case'timer':PL.mode='timer';PL.left=PL.items[PL.i].h;beep(1);plRender();break;
+  case'stoptimer':PL.mode='ready';plRender();break;
+  case'skiprest':endRest();break;
+  case'addrest':PL.left+=15;{const c=$('#cnt');if(c)c.textContent=PL.left}break;
+  case'skipex':{PL.set=PL.items[PL.i].s;setDone();break}
+  case'calp':CALM--;render();break;
+  case'caln':CALM++;render();break;
+  case'report':shareText(reportText());break;
+  case'ics':ics();break;
+  case'remake':if(!S.regions.length){toast('Escolha ao menos uma região');break}S.routine={auto:true,by:'',items:autoItems(S.regions)};save();render();toast('Nova rotina montada');break;
+  case'pro':openPro();break;
+  case'prosend':shareText(proMsg());break;
+  case'procopy':{const l=proLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Link copiado'),()=>prompt('Copie o link:',l));break}
+  case'import':{S.routine={auto:false,by:IMPORT.by,items:IMPORT.items};if(!S.on){S.on=true;if(IMPORT.p&&!S.name)S.name=IMPORT.p;S.regions=[...new Set(IMPORT.items.flatMap(i=>EXM[i.id].r))]}save();closeLayer();TAB='hoje';render();toast('Rotina salva no seu app');break}
+  case'inst':TAB='ajustes';closeLayer();render();setTimeout(()=>document.querySelectorAll('.card')[6]?.scrollIntoView({behavior:'smooth'}),50);break;
+  case'install':DEFERRED&&DEFERRED.prompt();break;
+  case'reset':if(confirm('Apagar todos os seus registros e a sua rotina deste aparelho? Isso não pode ser desfeito.')){localStorage.removeItem(KEY);location.reload()}break;
+  case'ob1':OB.name=$('#obn').value.trim();OB.step=1;obRender();break;
+  case'ob2':OB.step=2;obRender();break;
+  case'obback':OB.step--;obRender();break;
+  case'ob3':OB.time=$('#obt').value||'19:00';Object.assign(S,{on:true,name:OB.name,regions:OB.regions,days:OB.days,time:OB.time});S.routine={auto:true,by:'',items:autoItems(OB.regions)};save();closeLayer();TAB='hoje';render();toast('Sua rotina está pronta!');break;
+ }
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='nm'){S.name=t.value.trim();save()}
+ if(t.id==='tm'){S.time=t.value||'19:00';save();render()}
+ if(t.id==='obt')OB.time=t.value;
+ if(t.dataset.pk){const id=t.dataset.pk;t.checked?PRO.set(id,{...EXM[id].d}):PRO.delete(id);proRefresh()}
+});
+
+/* ============ início ============ */
+let DEFERRED=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFERRED=e;if(TAB==='ajustes')render()});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();checkImport();addEventListener('hashchange',checkImport);
+</script>
+</body>
+</html>
