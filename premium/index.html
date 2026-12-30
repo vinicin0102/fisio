@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fisio Premium · Oferta especial</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* ===== PREENCHA AQUI ANTES DE PUBLICAR ===== */
+const CONFIG = {
+  checkoutPremium: "https://pay.cakto.com.br/352wmzy_1588956",   // link do upsell do Fisio Premium (R$ 37,90) na Cakto
+  recusar:         "",   // para onde vai quem clica em "Não, obrigado" (página de obrigado ou área de membros)
+  pixelId:         "2744633079326243"
+};
+</script>
+<style>
+:root{--ink:#17233a;--soft:#51607a;--bg:#f2f7f5;--card:#fff;--green:#0f5c4d;--mint:#1c8c73;--leaf:#c8f0e2;--sun:#ffc83d;--line:#d5e3de;--pink:#d62e68}
+*{box-sizing:border-box;margin:0}
+body{font:400 18px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7.4vw,3.6rem)}
+h2{font-size:clamp(1.7rem,5vw,2.5rem);margin-bottom:14px}
+h3{font-size:1.15rem}
+img{display:block;width:100%;height:auto}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+section{padding:56px 0}
+.lead{color:var(--soft);max-width:60ch}
+.hl{color:var(--mint)}
+.mark{background:var(--sun);border-radius:12px;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.steps{background:var(--green);color:#fff;font-size:.95rem;font-weight:600;text-align:center;padding:10px 16px}
+.steps b{color:var(--sun)}
+.hero{padding:34px 0 48px;background:linear-gradient(#dff1ea,var(--bg))}
+.hero .w{display:grid;gap:30px;align-items:center}
+.stop{display:inline-block;background:#e53935;color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;padding:4px 14px;border-radius:30px;margin-bottom:14px}
+.hero .lead{margin:18px 0 24px;font-size:1.13rem}
+.vid{max-width:340px;width:100%;margin:auto}
+.vid video{width:100%;height:auto;display:block;border-radius:24px;background:#0b3b33;box-shadow:0 18px 44px rgba(15,60,50,.3)}
+figcaption{font-size:.86rem;color:var(--soft);margin-top:10px;text-align:center}
+.buy{display:block;width:100%;background:var(--sun);color:#0b3b33;font:800 1.15rem/1.25 Figtree,sans-serif;text-decoration:none;text-align:center;padding:18px 20px;border-radius:16px;box-shadow:0 8px 0 #d9a21c;border:0;cursor:pointer}
+.buy small{display:block;font-weight:600;font-size:.9rem;opacity:.85;margin-top:2px}
+.buy:hover{filter:brightness(1.04)}
+.no{display:block;text-align:center;margin-top:16px;color:var(--soft);font-size:.95rem}
+.box{max-width:520px}
+.feats{display:grid;gap:14px;margin-top:28px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start}
+.feat i{font-style:normal;font-size:1.7rem;width:52px;height:52px;flex:none;border-radius:14px;background:#e6f5ef;display:grid;place-items:center}
+.feat p{color:var(--soft);font-size:.97rem;margin-top:2px}
+.two{display:grid;gap:16px;margin-top:26px}
+.who{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.who .ic{font-size:2.2rem}
+.who ul{padding-left:20px;margin-top:10px;color:var(--soft)}
+.dark{background:var(--green);color:#fff}
+.dark .lead{color:#cfe9df}
+.how{list-style:none;padding:0;display:grid;gap:14px;margin-top:26px;counter-reset:s}
+.how li{background:rgba(255,255,255,.08);border-radius:16px;padding:18px 20px 18px 70px;position:relative;counter-increment:s}
+.how li::before{content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--sun);color:#0b3b33;font-weight:800;display:grid;place-items:center}
+.how b{display:block}
+.how span{color:#cfe9df;font-size:.97rem}
+.offer{background:var(--card);border:3px solid var(--mint);border-radius:26px;padding:28px;max-width:560px;margin:auto;text-align:center;overflow:hidden}
+.offer img{width:calc(100% + 56px);max-width:none;margin:-28px -28px 22px}
+.offer .price{font:800 3.4rem/1 "Bricolage Grotesque",sans-serif;margin:8px 0 4px}
+.offer ul{text-align:left;padding-left:20px;margin:18px 0 22px}
+.offer li{margin:6px 0}
+.guar{display:flex;gap:16px;align-items:center;background:#e6f5ef;border-radius:18px;padding:18px 20px;margin-top:22px;text-align:left;font-size:.97rem}
+.guar span{font-size:2rem}
+.note{font-size:.88rem;color:var(--soft);text-align:center;max-width:62ch;margin:26px auto 0}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft);text-align:center}
+@media(min-width:820px){
+ section{padding:80px 0}
+ .hero .w{grid-template-columns:1.1fr .9fr}
+ .feats{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr 1fr}
+}
+@media(max-width:819px){
+ .hero .w>div{display:contents}
+ .hero .stop{order:1;justify-self:start}.hero h1{order:2}.hero .vid{order:3}.hero .lead{order:4;margin:0}.hero .box{order:5}
+}
+</style>
+</head>
+<body>
+
+<div class="steps">✓ Pedido recebido · <b>Falta 1 passo:</b> veja esta oferta antes de acessar o seu guia</div>
+
+<header class="hero"><div class="w">
+ <div>
+  <span class="stop">✋ Espera!</span>
+  <h1>O exercício que ninguém faz em casa <span class="hl">não trata ninguém.</span></h1>
+  <p class="lead">O <b>Fisio Premium</b> coloca a rotina de exercícios no celular, com vídeo de cada movimento, lembrete na hora certa e registro da dor. Para você e para os seus pacientes.</p>
+  <div class="box">
+   <a class="buy" data-buy href="#oferta">Sim, quero adicionar o Fisio Premium<small>por R$ 37,90 · pagamento único</small></a>
+   <a class="no" data-no href="#">Não, obrigado. Quero só o meu guia.</a>
+  </div>
+ </div>
+ <figure class="vid"><video controls playsinline preload="metadata" poster="../img/premium-poster.jpg" width="720" height="1280"><source src="../video/fisio-premium.mp4" type="video/mp4"></video><figcaption>Veja o app por dentro em 47 segundos. Telas ilustrativas.</figcaption></figure>
+</div></header>
+
+<section><div class="w">
+ <h2>O que você recebe no <span class="mark">Fisio Premium</span></h2>
+ <p class="lead">Um aplicativo para a rotina de exercícios não parar quando a sessão acaba.</p>
+ <div class="feats">
+  <div class="feat"><i>🏃</i><div><h3>Rotina diária de exercícios</h3><p>Ao abrir o app, a rotina do dia já está pronta, com séries e repetições.</p></div></div>
+  <div class="feat"><i>🎬</i><div><h3>Vídeo de cada movimento</h3><p>Cada exercício tem um vídeo demonstrativo e o passo a passo.</p></div></div>
+  <div class="feat"><i>🧍</i><div><h3>Exercícios por região do corpo</h3><p>Escolha ombro, coluna, joelho ou quadril e veja os exercícios daquela região.</p></div></div>
+  <div class="feat"><i>🔔</i><div><h3>Lembretes no celular</h3><p>O celular avisa a hora da rotina, para ninguém esquecer.</p></div></div>
+  <div class="feat"><i>📝</i><div><h3>Registro da intensidade da dor</h3><p>Uma escala de 0 a 10 para anotar a dor do dia em poucos segundos.</p></div></div>
+  <div class="feat"><i>📈</i><div><h3>Histórico de evolução</h3><p>Gráficos com a dor e as rotinas feitas, semana a semana.</p></div></div>
+  <div class="feat"><i>📅</i><div><h3>Calendário de atividades</h3><p>Veja os dias de exercício, os de descanso e o que vem a seguir.</p></div></div>
+  <div class="feat"><i>🤖</i><div><h3>Assistente de IA</h3><p>Tira dúvidas gerais sobre a rotina. Não substitui o fisioterapeuta.</p></div></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2>Para quem é</h2>
+ <div class="two">
+  <div class="who"><div class="ic">🩺</div><h3>Para os seus pacientes</h3><ul><li>Você indica os exercícios da rotina.</li><li>O paciente recebe lembretes e faz em casa, vendo o vídeo.</li><li>Ele registra a dor e você acompanha a evolução.</li></ul></div>
+  <div class="who"><div class="ic">🙋</div><h3>Para você</h3><ul><li>Cuide das suas próprias dores, das costas ao ombro.</li><li>Mantenha uma rotina com lembrete e calendário.</li><li>Veja o seu histórico, semana a semana.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="dark"><div class="w">
+ <h2>Como você recebe</h2>
+ <p class="lead">É rápido e o seu guia continua garantido, com ou sem o Premium.</p>
+ <ol class="how">
+  <li><b>Toque em “Sim, quero adicionar”</b><span>Você vai para o pagamento seguro na Cakto e finaliza em poucos segundos. Use o mesmo e-mail da compra do guia.</span></li>
+  <li><b>Receba o acesso no seu e-mail</b><span>O acesso ao Fisio Premium chega no seu e-mail, junto com as instruções.</span></li>
+  <li><b>Abra no celular e comece a rotina</b><span>Escolha a região do corpo, ative os lembretes e faça a primeira rotina no mesmo dia.</span></li>
+ </ol>
+</div></section>
+
+<section id="oferta"><div class="w">
+ <div class="offer">
+  <img src="../img/premium.jpg" width="1152" height="864" loading="lazy" alt="Telas do aplicativo Fisio Premium no celular, com a rotina do dia e o gráfico de evolução">
+  <h2 style="margin:0">Fisio Premium</h2>
+  <p class="small" style="color:var(--soft)">oferta disponível só nesta página</p>
+  <div class="price">R$ 37,90</div>
+  <p style="color:var(--soft)">pagamento único</p>
+  <ul><li>Rotina diária de exercícios</li><li>Vídeos demonstrativos de cada movimento</li><li>Seleção de exercícios por região do corpo</li><li>Lembretes pelo celular</li><li>Registro da intensidade da dor</li><li>Histórico de evolução</li><li>Assistente de IA para dúvidas gerais</li><li>Calendário de atividades</li></ul>
+  <a class="buy" data-buy href="#oferta">Sim, quero adicionar o Fisio Premium<small>por R$ 37,90 · pagamento único</small></a>
+  <a class="no" data-no href="#">Não, obrigado. Quero só o meu guia.</a>
+  <div class="guar"><span>🛡️</span><p><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso em até 7 dias e receba todo o valor de volta.</p></div>
+ </div>
+ <p class="note">O Fisio Premium é um apoio para a rotina de exercícios. Ele não substitui a avaliação nem o acompanhamento de um fisioterapeuta. As telas do vídeo e das imagens são ilustrativas.</p>
+</div></section>
+
+<footer><div class="w"><p>Guia Visual de Avaliação Fisioterapêutica · Fisio Premium</p></div></footer>
+
+<script>
+if(CONFIG.pixelId){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',CONFIG.pixelId);fbq('track','PageView');
+}
+const qs=new URLSearchParams(location.search);
+document.querySelectorAll('[data-buy]').forEach(b=>{
+  if(CONFIG.checkoutPremium){const u=new URL(CONFIG.checkoutPremium);qs.forEach((v,k)=>u.searchParams.set(k,v));b.href=u}
+  b.addEventListener('click',e=>{if(!CONFIG.checkoutPremium){e.preventDefault();alert('Oferta em configuração.')}});
+});
+document.querySelectorAll('[data-no]').forEach(a=>{
+  if(CONFIG.recusar)a.href=CONFIG.recusar;
+  else a.addEventListener('click',e=>{e.preventDefault();alert('Seu guia chega no seu e-mail. Confira também a caixa de spam.')});
+});
+</script>
+</body>
+</html>
